@@ -1,0 +1,78 @@
+<header class="theatre-header">
+  <div class="page header-content">
+    <app-theatre-logo [theatre]="theatre()" />
+    <div>
+      <h1>{{ theatre().name }}</h1>
+      @if (theatre().city) {
+        <p class="city"><mat-icon inline aria-hidden="true">place</mat-icon> {{ theatre().city }}</p>
+      }
+    </div>
+  </div>
+</header>
+
+<section class="page">
+  @if (theatre().description) {
+    <p class="description">{{ theatre().description }}</p>
+  }
+
+  <h2 class="section-title">{{ 'catalogue.title' | transloco }}</h2>
+
+  <div class="filters" role="search">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>{{ 'catalogue.genre' | transloco }}</mat-label>
+      <mat-select [value]="genre() ?? ''" (valueChange)="setGenre($event)">
+        <mat-option value="">{{ 'catalogue.allGenres' | transloco }}</mat-option>
+        @for (g of genres(); track g) {
+          <mat-option [value]="g">{{ g }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>{{ 'catalogue.dates' | transloco }}</mat-label>
+      <mat-date-range-input [rangePicker]="picker" [min]="today">
+        <input
+          matStartDate
+          [value]="fromDate()"
+          (dateChange)="setFrom($event.value)"
+          [placeholder]="'catalogue.from' | transloco"
+        />
+        <input
+          matEndDate
+          [value]="toDate()"
+          (dateChange)="setTo($event.value)"
+          [placeholder]="'catalogue.to' | transloco"
+        />
+      </mat-date-range-input>
+      <mat-datepicker-toggle matIconSuffix [for]="picker" />
+      <mat-date-range-picker #picker />
+    </mat-form-field>
+
+    @if (hasFilters()) {
+      <button mat-button type="button" (click)="clearFilters()">
+        <mat-icon>filter_alt_off</mat-icon>
+        {{ 'catalogue.clearFilters' | transloco }}
+      </button>
+    }
+  </div>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else if (s.data.length === 0) {
+    <p class="muted empty">
+      {{ (hasFilters() ? 'catalogue.noResults' : 'catalogue.empty') | transloco }}
+    </p>
+  } @else {
+    <p class="muted count" aria-live="polite">
+      {{ 'catalogue.resultsCount' | pluralKey: s.data.length | transloco: { count: s.data.length } }}
+    </p>
+    <ul class="grid" role="list">
+      @for (show of s.data; track show.id) {
+        <li><app-show-card [show]="show" [slug]="theatre().slug" /></li>
+      }
+    </ul>
+  }
+</section>

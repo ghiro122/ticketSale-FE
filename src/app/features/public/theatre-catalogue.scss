@@ -1,0 +1,87 @@
+.theatre-header {
+  background: var(--app-brand);
+  color: var(--app-on-brand);
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    --logo-size: 72px;
+  }
+
+  h1 {
+    font: var(--mat-sys-headline-large);
+    margin: 0;
+  }
+
+  .city {
+    margin: 4px 0 0;
+    opacity: 0.9;
+  }
+
+  // Il cerchio del logo ha il colore del teatro come lo sfondo: un bordo lo stacca
+  app-theatre-logo {
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--app-on-brand);
+  }
+}
+
+.description {
+  font: var(--mat-sys-body-large);
+  max-width: 800px;
+  margin: 0 0 24px;
+}
+
+.section-title {
+  font: var(--mat-sys-headline-small);
+  margin: 0 0 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+
+  mat-form-field {
+    min-width: 220px;
+    flex: 0 1 280px;
+  }
+}
+
+.count {
+  margin: 0 0 12px;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 0;
+}
+
+@media (max-width: 599px) {
+  .theatre-header .header-content {
+    --logo-size: 56px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .theatre-header h1 {
+    font: var(--mat-sys-headline-small);
+  }
+
+  .filters mat-form-field {
+    flex: 1 1 100%;
+  }
+}

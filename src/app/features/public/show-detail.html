@@ -1,0 +1,121 @@
+<div class="page">
+  <a mat-button [routerLink]="['/t', theatre().slug]" class="back">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'show.backToCatalogue' | transloco: { theatre: theatre().name } }}
+  </a>
+
+  @let s = showState();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    @if (isNotFound()) {
+      <div class="not-found">
+        <h1 class="page-title">{{ 'show.notFound' | transloco }}</h1>
+        <a mat-flat-button [routerLink]="['/t', theatre().slug]">{{ 'show.backToCatalogueShort' | transloco }}</a>
+      </div>
+    } @else {
+      <app-load-error [error]="s.error" (retry)="retry()" />
+    }
+  } @else {
+    @let show = s.data;
+    <article class="show">
+      <div class="hero">
+        <app-show-image class="poster" [show]="show" />
+        <div class="info">
+          <h1 class="page-title">{{ show.title }}</h1>
+          <p class="meta muted">
+            @if (show.genre) {
+              <span class="genre">{{ show.genre }}</span>
+            }
+            <span><mat-icon inline aria-hidden="true">schedule</mat-icon>
+              {{ 'show.duration' | transloco: { minutes: show.durationMinutes } }}</span>
+          </p>
+
+          @let f = feedbackState();
+          @if (f.status === 'ok' && f.data.totalCount > 0) {
+            <a class="rating-summary" href="#reviews">
+              <app-rating-stars [rating]="f.data.averageRating" />
+              <span>{{ f.data.averageRating?.toFixed(1) }}</span>
+              <span class="muted">({{ 'reviews.count' | pluralKey: f.data.totalCount | transloco: { count: f.data.totalCount } }})</span>
+            </a>
+          }
+
+          @if (show.description) {
+            <p class="description">{{ show.description }}</p>
+          }
+        </div>
+      </div>
+
+      <section class="performances" aria-labelledby="performances-title">
+        <h2 id="performances-title">{{ 'show.performancesTitle' | transloco }}</h2>
+        @if (!show.performances?.length) {
+          <p class="muted">{{ 'show.noPerformances' | transloco }}</p>
+        } @else {
+          <ul role="list">
+            @for (p of show.performances; track p.id) {
+              <li class="performance">
+                <div class="date-badge" aria-hidden="true">
+                  <span class="day">{{ p.startsAt | dateTime: 'day' }}</span>
+                  <span class="month">{{ p.startsAt | dateTime: 'month' }}</span>
+                </div>
+                <div class="when">
+                  <strong class="capitalize">{{ p.startsAt | dateTime: 'longDate' }}</strong>
+                  <span class="muted">
+                    {{ 'show.atTime' | transloco: { time: (p.startsAt | dateTime: 'time') } }} ·
+                    {{ p.hallName }}
+                  </span>
+                </div>
+                <div class="price">
+                  <span class="muted">{{ 'show.price' | transloco }}</span>
+                  <strong>{{ p.basePrice | money }}</strong>
+                </div>
+                <a mat-flat-button [routerLink]="['/t', theatre().slug, 'shows', show.id, 'performances', p.id]">
+                  <mat-icon>event_seat</mat-icon>
+                  {{ 'show.chooseSeats' | transloco }}
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section id="reviews" class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">{{ 'reviews.title' | transloco }}</h2>
+        @if (f.status === 'loading') {
+          <app-loading />
+        } @else if (f.status === 'error') {
+          <app-load-error [error]="f.error" (retry)="retry()" />
+        } @else if (f.data.totalCount === 0) {
+          <p class="muted">{{ 'reviews.empty' | transloco }}</p>
+        } @else {
+          <div class="average">
+            <span class="average-value">{{ f.data.averageRating?.toFixed(1) }}</span>
+            <div>
+              <app-rating-stars [rating]="f.data.averageRating" style="--star-size: 24px" />
+              <p class="muted">{{ 'reviews.count' | pluralKey: f.data.totalCount | transloco: { count: f.data.totalCount } }}</p>
+            </div>
+          </div>
+          <ul role="list" class="review-list">
+            @for (review of f.data.feedbacks.slice(0, reviewsShown()); track review.id) {
+              <li class="review">
+                <div class="review-head">
+                  <strong>{{ review.authorName }}</strong>
+                  <app-rating-stars [rating]="review.rating" style="--star-size: 16px" />
+                  <span class="muted">{{ review.createdAt | dateTime: 'date' }}</span>
+                </div>
+                @if (review.comment) {
+                  <p>{{ review.comment }}</p>
+                }
+              </li>
+            }
+          </ul>
+          @if (reviewsShown() < f.data.feedbacks.length) {
+            <button mat-stroked-button type="button" (click)="showMoreReviews()">
+              {{ 'reviews.showMore' | transloco }}
+            </button>
+          }
+        }
+      </section>
+    </article>
+  }
+</div>
