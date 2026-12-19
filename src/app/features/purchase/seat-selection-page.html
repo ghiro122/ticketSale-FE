@@ -1,0 +1,209 @@
+<div class="page">
+  <a mat-button [routerLink]="['/t', theatre().slug, 'shows', showId()]" class="back">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'checkout.backToShow' | transloco }}
+  </a>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    @if (isNotFound()) {
+      <div class="unavailable">
+        <h1 class="page-title">{{ 'checkout.unavailable.title' | transloco }}</h1>
+        <p class="muted">{{ 'checkout.unavailable.text' | transloco }}</p>
+        <a mat-flat-button [routerLink]="['/t', theatre().slug, 'shows', showId()]">
+          {{ 'checkout.backToShow' | transloco }}
+        </a>
+      </div>
+    } @else {
+      <app-load-error [error]="s.error" (retry)="retry()" />
+    }
+  } @else {
+    @let show = s.data.show;
+    @let perf = s.data.performance;
+
+    <header class="header">
+      <h1 class="page-title">{{ show.title }}</h1>
+      <p class="muted capitalize">
+        {{ perf.startsAt | dateTime: 'longDate' }} · {{ 'show.atTime' | transloco: { time: (perf.startsAt | dateTime: 'time') } }}
+        · {{ perf.hallName }} · {{ 'checkout.pricePerSeat' | transloco: { price: (perf.basePrice | money) } }}
+      </p>
+    </header>
+
+    <div class="layout">
+      <!-- Mappa -->
+      <section class="map-card" [attr.aria-label]="'seatMap.label' | transloco">
+        <div class="map-toolbar">
+          <span class="muted hint">
+            @if (store.phase() === 'selecting') {
+              {{ 'checkout.hint' | transloco: { max: maxSeats } }}
+            } @else {
+              {{ 'checkout.hintLocked' | transloco }}
+            }
+          </span>
+          <span class="tools">
+            <button mat-icon-button type="button" (click)="zoomOut()" [disabled]="!canZoomOut()"
+              [matTooltip]="'checkout.zoomOut' | transloco" [attr.aria-label]="'checkout.zoomOut' | transloco">
+              <mat-icon>zoom_out</mat-icon>
+            </button>
+            <button mat-icon-button type="button" (click)="zoomIn()" [disabled]="!canZoomIn()"
+              [matTooltip]="'checkout.zoomIn' | transloco" [attr.aria-label]="'checkout.zoomIn' | transloco">
+              <mat-icon>zoom_in</mat-icon>
+            </button>
+            <button mat-icon-button type="button" (click)="store.refresh()"
+              [matTooltip]="'checkout.refresh' | transloco" [attr.aria-label]="'checkout.refresh' | transloco">
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </span>
+        </div>
+
+        @switch (store.mapStatus()) {
+          @case ('loading') {
+            <app-loading />
+          }
+          @case ('error') {
+            <app-load-error [error]="store.mapError()" (retry)="store.refresh()" />
+          }
+          @default {
+            <app-seat-map
+              [style.--seat-zoom]="zoom()"
+              [seats]="store.seats()"
+              [selectedIds]="store.selectedIds()"
+              [interactive]="store.phase() === 'selecting'"
+              (seatToggle)="store.toggle($event)"
+            />
+          }
+        }
+      </section>
+
+      <!-- Riepilogo -->
+      <aside class="summary" [class.locked]="store.isLocked()" [attr.aria-label]="'checkout.summary' | transloco">
+        @if (store.isLocked()) {
+          <div class="countdown" [class.expiring]="store.isExpiring()" role="timer"
+            [attr.aria-label]="'checkout.countdownLabel' | transloco: { time: countdown() }">
+            <div class="countdown-row">
+              <mat-icon aria-hidden="true">timer</mat-icon>
+              <span>{{ 'checkout.seatsHeldFor' | transloco }}</span>
+              <strong class="time">{{ countdown() }}</strong>
+            </div>
+            <mat-progress-bar mode="determinate" [value]="store.remainingRatio() * 100" />
+          </div>
+          <!-- Annunciato una volta dagli screen reader quando manca un minuto -->
+          <p class="sr-only" aria-live="assertive">
+            @if (store.isExpiring()) {
+              {{ 'checkout.oneMinuteLeft' | transloco }}
+            }
+          </p>
+        }
+
+        <h2>
+          {{ (store.isLocked() ? 'checkout.yourSeats' : 'checkout.selection') | transloco }}
+          <span class="muted count">{{ store.selectedCount() }}/{{ maxSeats }}</span>
+        </h2>
+
+        <div aria-live="polite">
+          @if (store.notice(); as notice) {
+            <p class="notice" [class]="'notice ' + notice.kind">
+              <mat-icon aria-hidden="true">{{ notice.kind === 'info' ? 'info' : notice.kind === 'warning' ? 'warning' : 'error' }}</mat-icon>
+              <span>{{ notice.key | transloco: notice.params }}</span>
+            </p>
+          }
+        </div>
+
+        @if (store.selectedCount() === 0) {
+          <p class="muted empty">{{ 'checkout.noSeats' | transloco }}</p>
+        } @else {
+          <mat-chip-set [attr.aria-label]="'checkout.selection' | transloco">
+            @for (seat of store.selectedSeats(); track seat.seatId) {
+              <mat-chip [removable]="store.phase() === 'selecting'" (removed)="store.toggle(seat)" [highlighted]="store.isLocked()">
+                @if (seat.accessible) {
+                  <mat-icon matChipAvatar aria-hidden="true">accessible</mat-icon>
+                }
+                {{ 'seatMap.seatShort' | transloco: { row: seat.row, number: seat.number } }}
+                @if (store.phase() === 'selecting') {
+                  <button matChipRemove [attr.aria-label]="'checkout.remove' | transloco: { seat: seatCode(seat) }">
+                    <mat-icon>cancel</mat-icon>
+                  </button>
+                }
+              </mat-chip>
+            }
+          </mat-chip-set>
+        }
+
+        <dl class="totals">
+          <div>
+            <dt>{{ 'checkout.seatsCount' | transloco: { count: store.selectedCount(), price: (store.price() | money) } }}</dt>
+            <dd>{{ store.total() | money }}</dd>
+          </div>
+          <div class="grand-total">
+            <dt>{{ 'checkout.total' | transloco }}</dt>
+            <dd>{{ store.total() | money }}</dd>
+          </div>
+        </dl>
+
+        @switch (store.phase()) {
+          @case ('selecting') {
+            <button mat-flat-button class="full-width main-action" type="button"
+              [disabled]="store.selectedCount() === 0" (click)="proceed()">
+              {{ (auth.isLoggedIn() ? 'checkout.lockSeats' : 'checkout.loginToContinue') | transloco }}
+            </button>
+            @if (store.selectedCount() > 0) {
+              <button mat-button class="full-width" type="button" (click)="store.clearSelection()">
+                {{ 'checkout.clear' | transloco }}
+              </button>
+            }
+          }
+          @case ('locking') {
+            <button mat-flat-button class="full-width main-action" type="button" disabled>
+              <mat-spinner diameter="18" />
+              {{ 'checkout.locking' | transloco }}
+            </button>
+          }
+          @default {
+            <p class="payment-note muted">
+              <mat-icon inline aria-hidden="true">credit_card</mat-icon>
+              {{ 'checkout.simulatedPayment' | transloco }}
+            </p>
+            <button mat-flat-button class="full-width main-action" type="button"
+              [disabled]="store.phase() !== 'locked'" (click)="store.pay()">
+              @if (store.phase() === 'paying') {
+                <mat-spinner diameter="18" />
+                {{ 'checkout.paying' | transloco }}
+              } @else {
+                {{ 'checkout.pay' | transloco: { total: (store.total() | money) } }}
+              }
+            </button>
+            <button mat-button class="full-width" type="button"
+              [disabled]="store.phase() !== 'locked'" (click)="store.changeSelection()">
+              {{ 'checkout.changeSelection' | transloco }}
+            </button>
+          }
+        }
+      </aside>
+    </div>
+
+    <!-- Su mobile: barra fissa in basso con totale e azione principale -->
+    @if (store.selectedCount() > 0) {
+      <div class="mobile-bar" aria-hidden="true">
+        <div>
+          <strong>{{ store.total() | money }}</strong>
+          @if (store.isLocked()) {
+            <span class="muted"> · {{ countdown() }}</span>
+          } @else {
+            <span class="muted"> · {{ store.selectedCount() }}/{{ maxSeats }}</span>
+          }
+        </div>
+        @if (store.phase() === 'selecting') {
+          <button mat-flat-button type="button" tabindex="-1" (click)="proceed()">
+            {{ (auth.isLoggedIn() ? 'checkout.lockSeatsShort' : 'checkout.loginShort') | transloco }}
+          </button>
+        } @else if (store.phase() === 'locked') {
+          <button mat-flat-button type="button" tabindex="-1" (click)="store.pay()">
+            {{ 'checkout.payShort' | transloco }}
+          </button>
+        }
+      </div>
+    }
+  }
+</div>

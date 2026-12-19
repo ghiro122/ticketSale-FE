@@ -1,0 +1,54 @@
+<div class="scroller">
+  <div class="hall" [style.--columns]="maxNumber()">
+    <div class="stage" aria-hidden="true">{{ 'seatMap.stage' | transloco }}</div>
+
+    <div
+      class="grid"
+      role="group"
+      [attr.aria-label]="'seatMap.label' | transloco"
+      [style.grid-template-rows]="'repeat(' + rows().length + ', var(--seat-size))'"
+    >
+      @for (row of rows(); track row; let i = $index) {
+        <span class="row-label" aria-hidden="true" [style.grid-row]="i + 1" style="grid-column: 1">{{ row }}</span>
+        <span class="row-label" aria-hidden="true" [style.grid-row]="i + 1" [style.grid-column]="maxNumber() + 2">{{ row }}</span>
+      }
+
+      @for (cell of cells(); track cell.seat.seatId) {
+        <button
+          type="button"
+          [class]="'seat ' + cell.state"
+          [class.accessible]="cell.seat.accessible"
+          [style.grid-row]="cell.gridRow"
+          [style.grid-column]="cell.gridColumn"
+          [attr.data-seat-id]="cell.seat.seatId"
+          [attr.aria-label]="cell.label"
+          [attr.aria-pressed]="cell.state === 'selected' || cell.state === 'mine'"
+          [attr.aria-disabled]="isDisabled(cell)"
+          [attr.title]="cell.label"
+          [tabindex]="cell.seat.seatId === tabbableId() ? 0 : -1"
+          (click)="onClick(cell)"
+          (keydown)="onKeydown($event, cell)"
+        >
+          @if (cell.seat.accessible && (cell.state === 'free' || cell.state === 'selected' || cell.state === 'mine')) {
+            <mat-icon aria-hidden="true">accessible</mat-icon>
+          } @else if (cell.state === 'selected' || cell.state === 'mine') {
+            <mat-icon aria-hidden="true">check</mat-icon>
+          } @else {
+            <span class="number" aria-hidden="true">{{ cell.seat.number }}</span>
+          }
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<ul class="legend" role="list" [attr.aria-label]="'seatMap.legend' | transloco">
+  <li><span class="swatch free"></span>{{ 'seatMap.state.free' | transloco }}</li>
+  <li><span class="swatch selected"></span>{{ 'seatMap.state.selected' | transloco }}</li>
+  <li><span class="swatch locked"></span>{{ 'seatMap.state.locked' | transloco }}</li>
+  <li><span class="swatch sold"></span>{{ 'seatMap.state.sold' | transloco }}</li>
+  <li>
+    <span class="swatch free accessible"><mat-icon aria-hidden="true">accessible</mat-icon></span>
+    {{ 'seatMap.accessibleSeat' | transloco }}
+  </li>
+</ul>
