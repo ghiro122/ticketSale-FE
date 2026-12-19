@@ -1,0 +1,67 @@
+@if (saving()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+<h2 mat-dialog-title>{{ (data.show ? 'admin.shows.editTitle' : 'admin.shows.createTitle') | transloco }}</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <mat-dialog-content>
+    <mat-form-field class="full-width">
+      <mat-label>{{ 'admin.shows.title' | transloco }}</mat-label>
+      <input matInput formControlName="title" required cdkFocusInitial />
+      <mat-error><app-field-error [control]="form.controls.title" /></mat-error>
+    </mat-form-field>
+
+    <div class="two-cols">
+      <mat-form-field>
+        <mat-label>{{ 'admin.shows.genre' | transloco }}</mat-label>
+        <input matInput formControlName="genre" [matAutocomplete]="genres" />
+        <mat-autocomplete #genres="matAutocomplete">
+          @for (genre of genreOptions(); track genre) {
+            <mat-option [value]="genre">{{ genre }}</mat-option>
+          }
+        </mat-autocomplete>
+        <mat-error><app-field-error [control]="form.controls.genre" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>{{ 'admin.shows.duration' | transloco }}</mat-label>
+        <input matInput type="number" formControlName="durationMinutes" min="1" required />
+        <span matTextSuffix>{{ 'admin.shows.minutes' | transloco }}</span>
+        <mat-error><app-field-error [control]="form.controls.durationMinutes" /></mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="image-row">
+      <mat-form-field class="grow">
+        <mat-label>{{ 'admin.shows.imageUrl' | transloco }}</mat-label>
+        <input matInput type="url" formControlName="imageUrl" placeholder="https://…" (input)="imageBroken.set(false)" />
+        <mat-hint>{{ 'admin.shows.imageHint' | transloco }}</mat-hint>
+        <mat-error>
+          @if (form.controls.imageUrl.hasError('pattern')) {
+            {{ 'admin.shows.imageInvalid' | transloco }}
+          } @else {
+            <app-field-error [control]="form.controls.imageUrl" />
+          }
+        </mat-error>
+      </mat-form-field>
+      <div class="thumb" aria-hidden="true">
+        @if (imagePreview() && !imageBroken()) {
+          <img [src]="imagePreview()" alt="" (error)="imageBroken.set(true)" />
+        } @else {
+          <span class="material-symbols-outlined">image</span>
+        }
+      </div>
+    </div>
+
+    <mat-form-field class="full-width">
+      <mat-label>{{ 'admin.shows.description' | transloco }}</mat-label>
+      <textarea matInput formControlName="description" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-slide-toggle formControlName="active">{{ 'admin.shows.activeLabel' | transloco }}</mat-slide-toggle>
+    <p class="hint">{{ 'admin.shows.activeHint' | transloco }}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'common.cancel' | transloco }}</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ 'common.save' | transloco }}</button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,30 @@
+.when {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  gap: 0 16px;
+}
+
+.price {
+  width: 200px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error {
+  color: var(--mat-sys-error);
+
+  &.small {
+    margin: 0 0 4px;
+    font: var(--mat-sys-body-small);
+  }
+}
+
+@media (max-width: 599px) {
+  .when {
+    grid-template-columns: 1fr;
+  }
+}

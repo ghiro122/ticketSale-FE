@@ -1,0 +1,156 @@
+<div class="page admin-page dashboard">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'nav.dashboard' | transloco }}</h1>
+      <p class="muted subtitle">{{ theatre().name }}@if (theatre().city) { · {{ theatre().city }} }</p>
+    </div>
+    <button mat-stroked-button type="button" (click)="retry()">
+      <mat-icon>refresh</mat-icon>
+      {{ 'admin.dashboard.refresh' | transloco }}
+    </button>
+  </header>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else {
+    @let d = s.data;
+    @if (kpis(); as k) {
+      <!-- Indicatori principali -->
+      <section class="kpis" [attr.aria-label]="'admin.dashboard.kpisLabel' | transloco">
+        <div class="kpi">
+          <mat-icon aria-hidden="true">payments</mat-icon>
+          <span class="kpi-label">{{ 'admin.dashboard.revenue' | transloco }}</span>
+          <span class="kpi-value">{{ k.revenue | money }}</span>
+          <span class="kpi-note">{{ 'admin.dashboard.revenueNote' | transloco }}</span>
+        </div>
+        <div class="kpi">
+          <mat-icon aria-hidden="true">confirmation_number</mat-icon>
+          <span class="kpi-label">{{ 'admin.dashboard.tickets30' | transloco }}</span>
+          <span class="kpi-value">{{ k.ticketsLast30Days }}</span>
+          <span class="kpi-note">{{ 'admin.dashboard.tickets30Note' | transloco }}</span>
+        </div>
+        <div class="kpi">
+          <mat-icon aria-hidden="true">event_available</mat-icon>
+          <span class="kpi-label">{{ 'admin.dashboard.upcoming' | transloco }}</span>
+          <span class="kpi-value">{{ k.upcomingPerformances }}</span>
+          <span class="kpi-note">
+            @if (k.averageOccupancy !== null) {
+              {{ 'admin.dashboard.averageOccupancy' | transloco: { percent: k.averageOccupancy } }}
+            } @else {
+              {{ 'admin.dashboard.noUpcoming' | transloco }}
+            }
+          </span>
+        </div>
+        <div class="kpi">
+          <mat-icon aria-hidden="true">star</mat-icon>
+          <span class="kpi-label">{{ 'admin.dashboard.rating' | transloco }}</span>
+          <span class="kpi-value">{{ k.averageRating !== null ? (k.averageRating | number: '1.1-1') : '–' }}</span>
+          <span class="kpi-note">{{ 'reviews.count' | pluralKey: k.ratingsCount | transloco: { count: k.ratingsCount } }}</span>
+        </div>
+      </section>
+    }
+
+    <!-- Vendite -->
+    <section class="panel sales">
+      <header class="panel-header">
+        <h2>{{ 'admin.dashboard.salesTitle' | transloco }}</h2>
+        <mat-button-toggle-group
+          [value]="salesView()"
+          (change)="salesView.set($event.value)"
+          hideSingleSelectionIndicator
+          [attr.aria-label]="'admin.dashboard.viewAs' | transloco"
+        >
+          <mat-button-toggle value="chart" [attr.aria-label]="'admin.dashboard.chartView' | transloco">
+            <mat-icon>bar_chart</mat-icon>
+          </mat-button-toggle>
+          <mat-button-toggle value="table" [attr.aria-label]="'admin.dashboard.tableView' | transloco">
+            <mat-icon>table_rows</mat-icon>
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+      </header>
+      @if (salesView() === 'chart') {
+        <app-sales-chart
+          [sales]="d.dailySales"
+          [color]="chartColor()"
+          [label]="'admin.dashboard.salesChartLabel' | transloco: { total: kpis()?.ticketsLast30Days ?? 0 }"
+        />
+      } @else {
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'admin.dashboard.day' | transloco }}</th>
+                <th scope="col" class="num">{{ 'admin.dashboard.ticketsSold' | transloco }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (day of d.dailySales; track day.date) {
+                <tr>
+                  <td class="capitalize">{{ day.date + 'T12:00:00Z' | dateTime: 'longDate' }}</td>
+                  <td class="num">{{ day.ticketsSold }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <div class="two-cols">
+      <!-- Riempimento delle prossime repliche -->
+      <section class="panel">
+        <header class="panel-header">
+          <h2>{{ 'admin.dashboard.occupancyTitle' | transloco }}</h2>
+          <a mat-button routerLink="/admin/performances">{{ 'admin.dashboard.allPerformances' | transloco }}</a>
+        </header>
+        @if (upcoming().length === 0) {
+          <app-empty-state icon="event_busy" [message]="'admin.dashboard.noUpcoming' | transloco" />
+        } @else {
+          <ul class="occupancy" role="list">
+            @for (o of upcoming(); track o.performanceId) {
+              <li>
+                <div class="occ-head">
+                  <span class="occ-title">{{ o.showTitle }}</span>
+                  <span class="occ-value">{{ o.occupancyPercent | number: '1.0-1' }}%</span>
+                </div>
+                <mat-progress-bar
+                  mode="determinate"
+                  [value]="o.occupancyPercent"
+                  [attr.aria-label]="'admin.performances.occupancyLabel' | transloco: { percent: o.occupancyPercent }"
+                />
+                <div class="occ-meta">
+                  <span class="capitalize">{{ o.startsAt | dateTime: 'dateTime' }}</span>
+                  <span>{{ 'admin.performances.sold' | transloco: { sold: o.soldSeats, total: o.totalSeats } }}</span>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <!-- Voti medi -->
+      <section class="panel">
+        <header class="panel-header">
+          <h2>{{ 'admin.dashboard.ratingsTitle' | transloco }}</h2>
+        </header>
+        @if (d.showRatings.length === 0) {
+          <app-empty-state icon="reviews" [message]="'admin.dashboard.noRatings' | transloco" />
+        } @else {
+          <ul class="ratings" role="list">
+            @for (r of d.showRatings; track r.showId) {
+              <li>
+                <span class="rating-title">{{ r.title }}</span>
+                <app-rating-stars [rating]="r.averageRating" />
+                <span class="rating-value">{{ r.averageRating | number: '1.1-1' }}</span>
+                <span class="rating-count muted">({{ r.ratingsCount }})</span>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</div>

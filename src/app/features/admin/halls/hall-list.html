@@ -1,0 +1,52 @@
+<div class="page admin-page">
+  <header class="page-header">
+    <h1 class="page-title">{{ 'nav.halls' | transloco }}</h1>
+    <button mat-flat-button type="button" (click)="openDialog()">
+      <mat-icon>add</mat-icon>
+      {{ 'admin.halls.create' | transloco }}
+    </button>
+  </header>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else if (s.data.length === 0) {
+    <app-empty-state icon="event_seat" [message]="'admin.halls.empty' | transloco" />
+  } @else {
+    <ul class="cards" role="list">
+      @for (row of s.data; track row.hall.id) {
+        <li class="card">
+          <div class="card-head">
+            <h2>{{ row.hall.name }}</h2>
+            <button mat-icon-button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'admin.actionsFor' | transloco: { name: row.hall.name }">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+              <button mat-menu-item type="button" (click)="openDialog(row.hall)">
+                <mat-icon>edit</mat-icon>{{ 'admin.halls.rename' | transloco }}
+              </button>
+              <button mat-menu-item type="button" (click)="remove(row.hall)">
+                <mat-icon>delete</mat-icon>{{ 'common.delete' | transloco }}
+              </button>
+            </mat-menu>
+          </div>
+          @if (row.summary.total === 0) {
+            <p class="muted">{{ 'admin.halls.noSeats' | transloco }}</p>
+          } @else {
+            <dl class="stats">
+              <div><dt>{{ 'admin.halls.layout' | transloco }}</dt><dd>{{ 'admin.halls.layoutValue' | transloco: { rows: row.summary.rows, perRow: row.summary.seatsPerRow } }}</dd></div>
+              <div><dt>{{ 'admin.halls.enabledSeats' | transloco }}</dt><dd>{{ row.summary.enabled }}</dd></div>
+              <div><dt>{{ 'admin.halls.accessibleSeats' | transloco }}</dt><dd>{{ row.summary.accessible }}</dd></div>
+            </dl>
+          }
+          <a mat-stroked-button class="open" [routerLink]="[row.hall.id]">
+            <mat-icon>{{ row.summary.total === 0 ? 'grid_on' : 'edit_square' }}</mat-icon>
+            {{ (row.summary.total === 0 ? 'admin.halls.generate' : 'admin.halls.editSeats') | transloco }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

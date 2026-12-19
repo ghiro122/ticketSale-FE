@@ -1,0 +1,151 @@
+<div class="page admin-page" (pointerup)="endDrag()" (pointerleave)="endDrag()">
+  <a mat-button routerLink="/admin/halls" class="back">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'nav.halls' | transloco }}
+  </a>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else {
+    @let hall = s.data.hall;
+    <h1 class="page-title">{{ hall.name }}</h1>
+
+    @if (seats().length === 0) {
+      <!-- ===== Generazione ===== -->
+      <section class="generate">
+        @if (generating()) {
+          <mat-progress-bar mode="indeterminate" />
+        }
+        <h2>{{ 'admin.seats.generateTitle' | transloco }}</h2>
+        <p class="muted">{{ 'admin.seats.generateHelp' | transloco }}</p>
+        <form [formGroup]="generateForm" (ngSubmit)="generate(hall)" novalidate class="generate-form">
+          <mat-form-field>
+            <mat-label>{{ 'admin.seats.rows' | transloco }}</mat-label>
+            <input matInput type="number" formControlName="rows" min="1" max="26" required />
+            <mat-hint>{{ 'admin.seats.rowsHint' | transloco }}</mat-hint>
+            <mat-error><app-field-error [control]="generateForm.controls.rows" /></mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'admin.seats.seatsPerRow' | transloco }}</mat-label>
+            <input matInput type="number" formControlName="seatsPerRow" min="1" max="100" required />
+            <mat-error><app-field-error [control]="generateForm.controls.seatsPerRow" /></mat-error>
+          </mat-form-field>
+          <button mat-flat-button type="submit" [disabled]="generating() || !preview()">
+            <mat-icon>grid_on</mat-icon>
+            {{ 'admin.seats.generateButton' | transloco: { total: preview()?.total ?? 0 } }}
+          </button>
+        </form>
+
+        @if (preview(); as p) {
+          <div class="preview-wrap" aria-hidden="true">
+            <div class="stage">{{ 'seatMap.stage' | transloco }}</div>
+            <div class="preview" [style.--cols]="p.numbers.length">
+              @for (row of p.rows; track row) {
+                @for (n of p.numbers; track n) {
+                  <span class="dot"></span>
+                }
+              }
+            </div>
+          </div>
+        }
+      </section>
+    } @else {
+      <!-- ===== Modifica ===== -->
+      <p class="info">
+        <mat-icon aria-hidden="true">info</mat-icon>
+        <span>{{ 'admin.seats.editHelp' | transloco }}</span>
+      </p>
+
+      <div class="toolbar">
+        <span class="muted">
+          {{ 'admin.seats.summary' | transloco: { enabled: summary().enabled, total: summary().total, accessible: summary().accessible } }}
+        </span>
+        <span class="spacer"></span>
+        <button mat-button type="button" (click)="selectAll()">{{ 'admin.seats.selectAll' | transloco }}</button>
+      </div>
+
+      <div class="grid-scroll">
+        <div class="stage">{{ 'seatMap.stage' | transloco }}</div>
+        <div
+          class="grid"
+          role="group"
+          [attr.aria-label]="'admin.seats.gridLabel' | transloco"
+          [style.--cols]="columns()"
+        >
+          @for (row of rows(); track row.row; let r = $index) {
+            <button
+              type="button"
+              class="row-label"
+              [style.grid-row]="r + 1"
+              [attr.aria-label]="'admin.seats.selectRow' | transloco: { row: row.row }"
+              (click)="toggleRow(row.seats)"
+            >
+              {{ row.row }}
+            </button>
+            @for (seat of row.seats; track seat.id) {
+              <button
+                type="button"
+                class="seat"
+                [class.selected]="isSelected(seat)"
+                [class.accessible]="seat.accessible"
+                [class.disabled]="!seat.enabled"
+                [style.grid-row]="r + 1"
+                [style.grid-column]="seat.number + 1"
+                [attr.aria-pressed]="isSelected(seat)"
+                [attr.aria-label]="seatLabel(seat) + (seat.accessible ? ', ' + ('seatMap.accessible' | transloco) : '') + (!seat.enabled ? ', ' + ('admin.seats.legend.disabled' | transloco) : '')"
+                (pointerdown)="onPointerDown($event, seat)"
+                (pointerenter)="onPointerEnter(seat)"
+                (click)="onClick($event, seat)"
+              >
+                @if (!seat.enabled) {
+                  <mat-icon aria-hidden="true">close</mat-icon>
+                } @else if (seat.accessible) {
+                  <mat-icon aria-hidden="true">accessible</mat-icon>
+                } @else {
+                  {{ seat.number }}
+                }
+              </button>
+            }
+          }
+        </div>
+      </div>
+
+      <ul class="legend" role="list">
+        <li><span class="swatch"></span>{{ 'admin.seats.legend.normal' | transloco }}</li>
+        <li><span class="swatch accessible"><mat-icon aria-hidden="true">accessible</mat-icon></span>{{ 'seatMap.accessibleSeat' | transloco }}</li>
+        <li><span class="swatch disabled"><mat-icon aria-hidden="true">close</mat-icon></span>{{ 'admin.seats.legend.disabled' | transloco }}</li>
+        <li><span class="swatch selected"></span>{{ 'admin.seats.legend.selected' | transloco }}</li>
+      </ul>
+
+      <!-- Azioni sulla selezione: barra fissata in basso -->
+      @if (selected().size > 0) {
+        <section class="actions-bar" role="region" [attr.aria-label]="'admin.seats.actionsLabel' | transloco">
+          @if (saving()) {
+            <mat-progress-bar mode="indeterminate" />
+          }
+          <div class="actions-inner">
+            <strong>{{ 'admin.seats.selected' | pluralKey: selected().size | transloco: { count: selected().size } }}</strong>
+            <div class="buttons">
+              <button mat-stroked-button type="button" [disabled]="saving()" (click)="apply(hall, 'markAccessible')">
+                <mat-icon>accessible</mat-icon>{{ 'admin.seats.actions.markAccessible' | transloco }}
+              </button>
+              <button mat-stroked-button type="button" [disabled]="saving()" (click)="apply(hall, 'unmarkAccessible')">
+                <mat-icon>not_accessible</mat-icon>{{ 'admin.seats.actions.unmarkAccessible' | transloco }}
+              </button>
+              <button mat-stroked-button type="button" [disabled]="saving()" (click)="apply(hall, 'disable')">
+                <mat-icon>block</mat-icon>{{ 'admin.seats.actions.disable' | transloco }}
+              </button>
+              <button mat-stroked-button type="button" [disabled]="saving()" (click)="apply(hall, 'enable')">
+                <mat-icon>check_circle</mat-icon>{{ 'admin.seats.actions.enable' | transloco }}
+              </button>
+              <button mat-button type="button" (click)="clearSelection()">{{ 'admin.seats.clear' | transloco }}</button>
+            </div>
+          </div>
+        </section>
+      }
+    }
+  }
+</div>

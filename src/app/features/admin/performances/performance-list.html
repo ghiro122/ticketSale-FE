@@ -1,0 +1,99 @@
+<div class="page admin-page">
+  @let s = state();
+  <header class="page-header">
+    <h1 class="page-title">{{ 'nav.performances' | transloco }}</h1>
+    @if (s.status === 'ok') {
+      <button mat-flat-button type="button" (click)="openDialog(s.data, null, showFilter() ?? undefined)">
+        <mat-icon>add</mat-icon>
+        {{ 'admin.performances.create' | transloco }}
+      </button>
+    }
+  </header>
+
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else {
+    <div class="filters">
+      <mat-button-toggle-group
+        [value]="periodValue()"
+        (change)="setFilter({ period: $event.value })"
+        [attr.aria-label]="'admin.performances.period' | transloco"
+        hideSingleSelectionIndicator
+      >
+        <mat-button-toggle value="upcoming">{{ 'admin.performances.periods.upcoming' | transloco }}</mat-button-toggle>
+        <mat-button-toggle value="past">{{ 'admin.performances.periods.past' | transloco }}</mat-button-toggle>
+        <mat-button-toggle value="all">{{ 'admin.performances.periods.all' | transloco }}</mat-button-toggle>
+      </mat-button-toggle-group>
+
+      <mat-form-field subscriptSizing="dynamic" class="show-filter">
+        <mat-label>{{ 'admin.performances.show' | transloco }}</mat-label>
+        <mat-select [value]="showFilter()" (selectionChange)="setFilter({ show: $event.value })">
+          <mat-option [value]="null">{{ 'admin.performances.allShows' | transloco }}</mat-option>
+          @for (show of s.data.shows; track show.id) {
+            <mat-option [value]="show.id">{{ show.title }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (visible().length === 0) {
+      <app-empty-state icon="calendar_month" [message]="'admin.performances.empty' | transloco" />
+    } @else {
+      <ul class="list" role="list">
+        @for (p of visible(); track p.id) {
+          @let st = stateOf(p);
+          @let occ = s.data.occupancy.get(p.id);
+          <li class="row" [class.cancelled]="st === 'cancelled'" [class.past]="st === 'past'">
+            <div class="date" aria-hidden="true">
+              <span class="day">{{ p.startsAt | dateTime: 'day' }}</span>
+              <span class="month">{{ p.startsAt | dateTime: 'month' }}</span>
+            </div>
+            <div class="main">
+              <h2>{{ p.showTitle }}</h2>
+              <p class="meta capitalize">
+                {{ p.startsAt | dateTime: 'longDate' }} · {{ p.startsAt | dateTime: 'time' }}
+              </p>
+              <p class="meta">{{ p.hallName }} · {{ p.basePrice | money }}</p>
+            </div>
+            <div class="occupancy">
+              @if (occ) {
+                <span class="label">
+                  {{ 'admin.performances.sold' | transloco: { sold: occ.soldSeats, total: occ.totalSeats } }}
+                </span>
+                <mat-progress-bar mode="determinate" [value]="occ.occupancyPercent" [attr.aria-label]="'admin.performances.occupancyLabel' | transloco: { percent: occ.occupancyPercent }" />
+              }
+            </div>
+            <span class="status-chip" [class.ok]="st === 'scheduled'" [class.error]="st === 'cancelled'">
+              {{ 'admin.performances.states.' + st | transloco }}
+            </span>
+            <div class="row-actions">
+              @if (st === 'scheduled') {
+                <button mat-icon-button type="button" (click)="openDialog(s.data, p)" [attr.aria-label]="'common.edit' | transloco">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
+              <button mat-icon-button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'admin.actionsFor' | transloco: { name: p.showTitle }">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu" xPosition="before">
+                @if (st === 'scheduled') {
+                  <a mat-menu-item [routerLink]="['/t', theatre().slug, 'shows', p.showId, 'performances', p.id]">
+                    <mat-icon>event_seat</mat-icon>{{ 'admin.performances.viewSeats' | transloco }}
+                  </a>
+                  <button mat-menu-item type="button" (click)="cancel(p, occ?.soldSeats ?? 0)">
+                    <mat-icon>event_busy</mat-icon>{{ 'admin.performances.cancel' | transloco }}
+                  </button>
+                }
+                <button mat-menu-item type="button" (click)="remove(p)">
+                  <mat-icon>delete</mat-icon>{{ 'common.delete' | transloco }}
+                </button>
+              </mat-menu>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

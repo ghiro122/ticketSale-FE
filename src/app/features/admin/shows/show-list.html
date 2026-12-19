@@ -1,0 +1,69 @@
+<div class="page admin-page">
+  <header class="page-header">
+    <h1 class="page-title">{{ 'nav.shows' | transloco }}</h1>
+    <button mat-flat-button type="button" (click)="openDialog()">
+      <mat-icon>add</mat-icon>
+      {{ 'admin.shows.create' | transloco }}
+    </button>
+  </header>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else if (s.data.shows.length === 0) {
+    <app-empty-state icon="theater_comedy" [message]="'admin.shows.empty' | transloco" />
+  } @else {
+    <ul class="list" role="list">
+      @for (show of s.data.shows; track show.id) {
+        @let upcoming = upcomingByShow().get(show.id) ?? 0;
+        <li class="row" [class.inactive]="!show.active">
+          <app-show-image class="thumb" [show]="show" />
+          <div class="main">
+            <h2>{{ show.title }}</h2>
+            <p class="meta">
+              @if (show.genre) {
+                <span>{{ show.genre }}</span> ·
+              }
+              <span>{{ 'admin.shows.durationValue' | transloco: { minutes: show.durationMinutes } }}</span>
+            </p>
+            <p class="meta">
+              <a [routerLink]="['/admin/performances']" [queryParams]="{ show: show.id }">
+                {{ 'admin.shows.upcoming' | pluralKey: upcoming | transloco: { count: upcoming } }}
+              </a>
+            </p>
+          </div>
+          <span class="status-chip" [class.ok]="show.active">
+            {{ (show.active ? 'admin.shows.active' : 'admin.shows.inactive') | transloco }}
+          </span>
+          <div class="row-actions">
+            <button mat-icon-button type="button" (click)="openDialog(show)" [attr.aria-label]="'common.edit' | transloco">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'admin.actionsFor' | transloco: { name: show.title }">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+              <a mat-menu-item [routerLink]="['/admin/performances']" [queryParams]="{ show: show.id, new: 1 }">
+                <mat-icon>add_circle</mat-icon>{{ 'admin.shows.addPerformance' | transloco }}
+              </a>
+              @if (show.active) {
+                <a mat-menu-item [routerLink]="['/t', theatre().slug, 'shows', show.id]">
+                  <mat-icon>open_in_new</mat-icon>{{ 'admin.shows.viewPublic' | transloco }}
+                </a>
+                <button mat-menu-item type="button" (click)="deactivate(show)">
+                  <mat-icon>visibility_off</mat-icon>{{ 'admin.shows.deactivate' | transloco }}
+                </button>
+              } @else {
+                <button mat-menu-item type="button" (click)="reactivate(show)">
+                  <mat-icon>visibility</mat-icon>{{ 'admin.shows.reactivate' | transloco }}
+                </button>
+              }
+            </mat-menu>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,127 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.show-filter {
+  width: 260px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 200px 110px auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container-lowest);
+
+  &.past .main,
+  &.cancelled .main,
+  &.past .date,
+  &.cancelled .date {
+    opacity: 0.6;
+  }
+
+  &.cancelled h2 {
+    text-decoration: line-through;
+  }
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+
+  .day {
+    font: var(--mat-sys-title-large);
+    line-height: 1;
+  }
+
+  .month {
+    font: var(--mat-sys-label-small);
+    text-transform: uppercase;
+  }
+}
+
+.main {
+  h2 {
+    margin: 0 0 2px;
+    font: var(--mat-sys-title-medium);
+  }
+
+  .meta {
+    margin: 0;
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.capitalize::first-letter {
+  text-transform: uppercase;
+}
+
+.occupancy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .label {
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  mat-progress-bar {
+    border-radius: 4px;
+  }
+}
+
+.status-chip {
+  justify-self: start;
+}
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 80px;
+}
+
+@media (max-width: 799px) {
+  .row {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .occupancy {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+  }
+
+  .status-chip {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .row-actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
