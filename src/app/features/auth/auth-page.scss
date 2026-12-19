@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding-top: 48px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notice,
+.error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 0 0 16px;
+}
+
+.notice {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.error {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.switch {
+  padding: 0 16px 16px;
+  margin: 0;
+}
