@@ -1,0 +1,127 @@
+.my-bookings {
+  max-width: 820px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container-lowest);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms, border-color 120ms;
+
+  &:hover {
+    background: var(--mat-sys-surface-container-low);
+    border-color: var(--mat-sys-outline);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
+.main p,
+.main h2 {
+  margin: 0;
+}
+
+.theatre {
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font: var(--mat-sys-title-medium);
+  margin: 2px 0 6px !important;
+}
+
+.when,
+.seats {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.capitalize::first-letter {
+  text-transform: uppercase;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-medium);
+
+  &.paid {
+    background: #e8f5e9;
+    color: #1b5e20;
+  }
+
+  &.pending {
+    background: #fff3e0;
+    color: #8a4b00;
+  }
+
+  &.cancelled {
+    background: var(--mat-sys-surface-container-high);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.total {
+  font: var(--mat-sys-title-medium);
+}
+
+.partial,
+.created {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.chevron {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+@media (max-width: 599px) {
+  .booking {
+    grid-template-columns: 1fr auto;
+  }
+
+  .side {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    text-align: left;
+  }
+
+  .chevron {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}

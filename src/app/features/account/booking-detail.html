@@ -1,0 +1,45 @@
+<div class="page booking">
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else {
+    @let booking = s.data;
+    @if (justPurchased()) {
+      <section class="success" role="status">
+        <mat-icon aria-hidden="true">check_circle</mat-icon>
+        <div>
+          <h1>{{ 'booking.successTitle' | transloco }}</h1>
+          <p>{{ 'booking.successText' | transloco }}</p>
+        </div>
+      </section>
+    } @else {
+      <h1 class="page-title">{{ 'booking.title' | transloco: { id: booking.id } }}</h1>
+    }
+
+    <dl class="meta">
+      <div><dt>{{ 'booking.number' | transloco }}</dt><dd>#{{ booking.id }}</dd></div>
+      <div><dt>{{ 'booking.date' | transloco }}</dt><dd>{{ booking.createdAt | dateTime: 'dateTime' }}</dd></div>
+      <div><dt>{{ 'booking.status' | transloco }}</dt><dd>{{ 'booking.statuses.' + booking.status | transloco }}</dd></div>
+      <div><dt>{{ 'booking.total' | transloco }}</dt><dd>{{ booking.totalAmount | money }}</dd></div>
+    </dl>
+
+    <ul class="tickets" role="list">
+      @for (ticket of booking.tickets; track ticket.id) {
+        <li><app-ticket-card [ticket]="ticket" /></li>
+      }
+    </ul>
+
+    <div class="actions no-print">
+      <button mat-stroked-button type="button" (click)="print()">
+        <mat-icon>print</mat-icon>
+        {{ 'booking.print' | transloco }}
+      </button>
+      <a mat-flat-button routerLink="/account/tickets">
+        <mat-icon>confirmation_number</mat-icon>
+        {{ 'nav.myTickets' | transloco }}
+      </a>
+    </div>
+  }
+</div>

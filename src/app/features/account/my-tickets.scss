@@ -1,0 +1,80 @@
+.my-tickets {
+  max-width: 820px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.note {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.booking-link {
+  margin-left: auto;
+}
+
+.danger {
+  --mat-button-outlined-label-text-color: var(--mat-sys-error);
+  --mat-button-outlined-outline-color: var(--mat-sys-error);
+}
+
+.past-show {
+  padding: 16px 20px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-left: 6px solid var(--mat-sys-outline);
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container-lowest);
+
+  p,
+  h3 {
+    margin: 0;
+  }
+
+  .theatre {
+    font: var(--mat-sys-label-large);
+    color: var(--mat-sys-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h3 {
+    margin: 4px 0;
+    font: var(--mat-sys-title-large);
+  }
+
+  .meta {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .capitalize::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.reviewed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--mat-sys-label-large);
+}
+
+@media (max-width: 599px) {
+  .booking-link {
+    margin-left: 0;
+  }
+}

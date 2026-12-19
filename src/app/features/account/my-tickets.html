@@ -1,0 +1,118 @@
+<div class="page my-tickets">
+  <h1 class="page-title">{{ 'nav.myTickets' | transloco }}</h1>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else {
+    @let g = groups();
+    <mat-tab-group
+      mat-stretch-tabs="false"
+      mat-align-tabs="start"
+      [selectedIndex]="selectedIndex()"
+      (selectedIndexChange)="selectTab($event)"
+      animationDuration="0"
+    >
+      <!-- Prossimi -->
+      <mat-tab [label]="('myTickets.tabs.upcoming' | transloco) + ' (' + g.upcoming.length + ')'">
+        @if (g.upcoming.length === 0) {
+          <app-empty-state icon="theater_comedy" [message]="'myTickets.emptyUpcoming' | transloco">
+            <a mat-flat-button routerLink="/">{{ 'myTickets.discover' | transloco }}</a>
+          </app-empty-state>
+        } @else {
+          <ul class="list" role="list">
+            @for (ticket of g.upcoming; track ticket.id) {
+              <li>
+                <app-ticket-card [ticket]="ticket">
+                  <div actions class="actions">
+                    @if (canCancel(ticket)) {
+                      <button
+                        mat-stroked-button
+                        class="danger"
+                        type="button"
+                        [disabled]="busyId() === ticket.id"
+                        (click)="cancel(ticket)"
+                      >
+                        <mat-icon>event_busy</mat-icon>
+                        {{ 'myTickets.cancel' | transloco }}
+                      </button>
+                      <span class="note">
+                        {{ 'myTickets.cancellableUntil' | transloco: { date: (deadline(ticket) | dateTime: 'dateTime') } }}
+                      </span>
+                    } @else {
+                      <span class="note">
+                        <mat-icon inline aria-hidden="true">info</mat-icon>
+                        {{ 'myTickets.notCancellable' | transloco }}
+                      </span>
+                    }
+                    <a mat-button class="booking-link" [routerLink]="['/account/bookings', ticket.bookingId]">
+                      {{ 'myTickets.bookingLink' | transloco: { id: ticket.bookingId } }}
+                    </a>
+                  </div>
+                </app-ticket-card>
+              </li>
+            }
+          </ul>
+        }
+      </mat-tab>
+
+      <!-- Passati -->
+      <mat-tab [label]="('myTickets.tabs.past' | transloco) + ' (' + pastShows().length + ')'">
+        @if (g.past.length === 0) {
+          <app-empty-state icon="history" [message]="'myTickets.emptyPast' | transloco" />
+        } @else {
+          <ul class="list" role="list">
+            @for (group of pastShows(); track group[0].performanceId) {
+              @let ticket = group[0];
+              <li>
+                <article class="past-show">
+                  <p class="theatre">{{ ticket.theatreName }}</p>
+                  <h3>{{ ticket.showTitle }}</h3>
+                  <p class="meta capitalize">
+                    <mat-icon inline aria-hidden="true">event</mat-icon>
+                    {{ ticket.startsAt | dateTime: 'longDate' }} · {{ ticket.startsAt | dateTime: 'time' }}
+                  </p>
+                  <p class="meta">
+                    <mat-icon inline aria-hidden="true">event_seat</mat-icon>
+                    {{ ticket.hallName }} · {{ 'myBookings.seats' | pluralKey: group.length | transloco: { count: group.length } }}: {{ seatList(group) }}
+                  </p>
+                  <div class="actions">
+                    @if (reviewOf(ticket); as review) {
+                      <span class="reviewed">
+                        {{ 'myTickets.reviewed' | transloco }}
+                        <app-rating-stars [rating]="review.rating" />
+                      </span>
+                    } @else if (canReview(ticket)) {
+                      <button mat-flat-button type="button" (click)="review(ticket)">
+                        <mat-icon>rate_review</mat-icon>
+                        {{ 'myTickets.review' | transloco }}
+                      </button>
+                    }
+                    <a mat-button [routerLink]="['/t', ticket.theatreSlug, 'shows', ticket.showId]">
+                      {{ 'myTickets.showLink' | transloco }}
+                    </a>
+                  </div>
+                </article>
+              </li>
+            }
+          </ul>
+        }
+      </mat-tab>
+
+      <!-- Annullati -->
+      <mat-tab [label]="('myTickets.tabs.cancelled' | transloco) + ' (' + g.cancelled.length + ')'">
+        @if (g.cancelled.length === 0) {
+          <app-empty-state icon="block" [message]="'myTickets.emptyCancelled' | transloco" />
+        } @else {
+          <ul class="list" role="list">
+            @for (ticket of g.cancelled; track ticket.id) {
+              <li><app-ticket-card [ticket]="ticket" /></li>
+            }
+          </ul>
+        }
+      </mat-tab>
+    </mat-tab-group>
+  }
+</div>
