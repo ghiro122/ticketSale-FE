@@ -1,0 +1,136 @@
+<div class="page editor">
+  <a mat-button routerLink="/superadmin" class="back">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'nav.manageTheatres' | transloco }}
+  </a>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-loading />
+  } @else if (s.status === 'error') {
+    <app-load-error [error]="s.error" (retry)="retry()" />
+  } @else {
+    @let theatre = s.data.theatre;
+    <h1 class="page-title">{{ theatre ? theatre.name : ('superadmin.newTheatre' | transloco) }}</h1>
+
+    <div class="layout">
+      <!-- Dati del teatro -->
+      <form class="panel" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        @if (saving()) {
+          <mat-progress-bar mode="indeterminate" />
+        }
+        <h2>{{ 'superadmin.details' | transloco }}</h2>
+
+        <mat-form-field class="full-width">
+          <mat-label>{{ 'superadmin.fields.name' | transloco }}</mat-label>
+          <input matInput formControlName="name" required />
+          <mat-error><app-field-error [control]="form.controls.name" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width" subscriptSizing="dynamic">
+          <mat-label>{{ 'superadmin.fields.slug' | transloco }}</mat-label>
+          <span matTextPrefix>/t/</span>
+          <input matInput formControlName="slug" required (input)="onSlugInput()" />
+          <mat-hint>{{ (slugChanged() ? 'superadmin.slugChanged' : 'superadmin.slugHint') | transloco }}</mat-hint>
+          <mat-error>
+            @if (form.controls.slug.hasError('pattern')) {
+              {{ 'superadmin.slugInvalid' | transloco }}
+            } @else {
+              <app-field-error [control]="form.controls.slug" />
+            }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width city">
+          <mat-label>{{ 'superadmin.fields.city' | transloco }}</mat-label>
+          <input matInput formControlName="city" />
+          <mat-error><app-field-error [control]="form.controls.city" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>{{ 'superadmin.fields.description' | transloco }}</mat-label>
+          <textarea matInput formControlName="description" rows="3"></textarea>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>{{ 'superadmin.fields.logoUrl' | transloco }}</mat-label>
+          <input matInput type="url" formControlName="logoUrl" placeholder="https://…" />
+          <mat-error>
+            @if (form.controls.logoUrl.hasError('pattern')) {
+              {{ 'admin.shows.imageInvalid' | transloco }}
+            } @else {
+              <app-field-error [control]="form.controls.logoUrl" />
+            }
+          </mat-error>
+        </mat-form-field>
+
+        <div class="color-row">
+          <input
+            type="color"
+            class="color-picker"
+            [value]="colorForPicker()"
+            (input)="onColorPicked($any($event.target).value)"
+            [attr.aria-label]="'superadmin.fields.pickColor' | transloco"
+          />
+          <mat-form-field class="grow">
+            <mat-label>{{ 'superadmin.fields.color' | transloco }}</mat-label>
+            <input matInput formControlName="primaryColor" maxlength="7" />
+            <mat-hint>{{ 'superadmin.colorHint' | transloco }}</mat-hint>
+            <mat-error>{{ 'superadmin.colorInvalid' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        @if (theatre) {
+          <mat-slide-toggle formControlName="active">{{ 'superadmin.fields.active' | transloco }}</mat-slide-toggle>
+          <p class="hint">{{ 'superadmin.activeHint' | transloco }}</p>
+        }
+
+        <div class="actions">
+          @if (theatre?.active) {
+            <a mat-button [routerLink]="['/t', theatre!.slug]">
+              <mat-icon>open_in_new</mat-icon>{{ 'superadmin.viewPublic' | transloco }}
+            </a>
+          }
+          <button mat-flat-button type="submit" [disabled]="saving() || (theatre && form.pristine)">
+            {{ (theatre ? 'common.save' : 'superadmin.create') | transloco }}
+          </button>
+        </div>
+      </form>
+
+      <div class="side">
+        <!-- Anteprima -->
+        <section class="panel">
+          <h2>{{ 'superadmin.preview.title' | transloco }}</h2>
+          <app-theme-preview [color]="previewColor()" [name]="previewName()" />
+        </section>
+
+        <!-- Amministratori -->
+        @if (theatre) {
+          <section class="panel">
+            <header class="panel-header">
+              <h2>{{ 'superadmin.admins.title' | transloco }}</h2>
+              <button mat-stroked-button type="button" (click)="addAdmin(theatre)">
+                <mat-icon>person_add</mat-icon>{{ 'superadmin.admins.add' | transloco }}
+              </button>
+            </header>
+            @if (admins().length === 0) {
+              <app-empty-state icon="manage_accounts" [message]="'superadmin.admins.empty' | transloco" />
+            } @else {
+              <ul class="admins" role="list">
+                @for (admin of admins(); track admin.id) {
+                  <li>
+                    <mat-icon aria-hidden="true">account_circle</mat-icon>
+                    <span class="admin-text">
+                      <span class="admin-name">{{ admin.fullName }}</span>
+                      <span class="admin-email">{{ admin.email }}</span>
+                    </span>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+      </div>
+    </div>
+  }
+</div>
