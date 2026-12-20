@@ -1,0 +1,549 @@
+{
+  "common": {
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "confirm": "Conferma",
+    "save": "Salva",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "back": "Indietro",
+    "retry": "Riprova",
+    "loading": "Caricamento…",
+    "comingSoon": "Questa sezione sarà disponibile a breve."
+  },
+  "languages": {
+    "it": "Italiano",
+    "en": "English"
+  },
+  "titles": {
+    "login": "Accedi",
+    "register": "Registrati"
+  },
+  "nav": {
+    "main": "Navigazione principale",
+    "skipToContent": "Vai al contenuto",
+    "openMenu": "Apri il menu",
+    "language": "Lingua",
+    "theatres": "Teatri",
+    "myTickets": "I miei biglietti",
+    "myBookings": "Le mie prenotazioni",
+    "profile": "Profilo",
+    "login": "Accedi",
+    "register": "Registrati",
+    "logout": "Esci",
+    "dashboard": "Dashboard",
+    "halls": "Sale",
+    "shows": "Spettacoli",
+    "performances": "Repliche",
+    "manageTheatres": "Gestione teatri"
+  },
+  "auth": {
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Conferma password",
+      "fullName": "Nome e cognome"
+    },
+    "passwordHint": "Almeno 8 caratteri",
+    "showPassword": "Mostra la password",
+    "hidePassword": "Nascondi la password",
+    "login": {
+      "title": "Accedi",
+      "subtitle": "Entra con il tuo account TicketSale",
+      "submit": "Accedi",
+      "noAccount": "Non hai un account?",
+      "registerLink": "Registrati",
+      "sessionExpired": "La sessione è scaduta: accedi di nuovo per continuare."
+    },
+    "register": {
+      "title": "Crea un account",
+      "subtitle": "Registrati per acquistare i biglietti",
+      "submit": "Registrati",
+      "haveAccount": "Hai già un account?",
+      "loginLink": "Accedi"
+    }
+  },
+  "validation": {
+    "required": "Campo obbligatorio",
+    "email": "Indirizzo email non valido",
+    "minlength": "Inserisci almeno {{ requiredLength }} caratteri",
+    "maxlength": "Puoi inserire al massimo {{ requiredLength }} caratteri",
+    "min": "Il valore minimo è {{ min }}",
+    "max": "Il valore massimo è {{ max }}",
+    "pattern": "Formato non valido",
+    "mismatch": "Le password non coincidono"
+  },
+  "statusPages": {
+    "backHome": "Torna alla home",
+    "forbidden": {
+      "title": "Accesso negato",
+      "text": "Non hai i permessi per vedere questa pagina."
+    },
+    "notFound": {
+      "title": "Pagina non trovata",
+      "text": "La pagina che cerchi non esiste o è stata spostata."
+    }
+  },
+  "errors": {
+    "unknown": "Si è verificato un errore imprevisto. Riprova.",
+    "status": {
+      "0": "Impossibile contattare il server. Controlla la connessione e riprova.",
+      "400": "I dati inviati non sono validi.",
+      "401": "Devi accedere per continuare.",
+      "403": "Non hai i permessi per questa operazione.",
+      "404": "La risorsa richiesta non esiste.",
+      "409": "L'operazione è in conflitto con una modifica appena avvenuta. Riprova.",
+      "422": "L'operazione non è consentita.",
+      "500": "Errore del server. Riprova più tardi."
+    },
+    "code": {
+      "VALIDATION_FAILED": "Alcuni dati non sono validi: controlla i campi evidenziati.",
+      "NOT_FOUND": "La risorsa richiesta non esiste.",
+      "CONFLICT": "I dati sono stati modificati nel frattempo. Riprova.",
+      "INVALID_CREDENTIALS": "Email o password non corretti.",
+      "AUTHENTICATION_REQUIRED": "Devi accedere per continuare.",
+      "ACCESS_DENIED": "Non hai i permessi per questa operazione.",
+      "INTERNAL_ERROR": "Errore del server. Riprova più tardi.",
+      "EMAIL_ALREADY_REGISTERED": "Esiste già un account con questa email.",
+      "CURRENT_PASSWORD_INCORRECT": "La password attuale non è corretta.",
+      "SEAT_LIMIT_EXCEEDED": "Puoi selezionare da 1 a 6 posti per volta.",
+      "SEATS_NOT_IN_PERFORMANCE": "Alcuni posti selezionati non appartengono a questa replica.",
+      "SEAT_UNAVAILABLE": "Alcuni posti selezionati sono appena stati presi da un altro utente.",
+      "LOCK_EXPIRED": "Il tempo per completare l'acquisto è scaduto e i posti sono stati liberati.",
+      "PERFORMANCE_NOT_BOOKABLE": "Questa replica non è più acquistabile.",
+      "PAYMENT_DECLINED": "Il pagamento è stato rifiutato. Nessun addebito è stato effettuato.",
+      "TICKET_ALREADY_CANCELLED": "Il biglietto è già stato annullato.",
+      "CANCELLATION_TOO_LATE": "Il biglietto si può annullare solo fino a 24 ore prima dello spettacolo.",
+      "ALREADY_REVIEWED": "Hai già recensito questo spettacolo.",
+      "REVIEW_NOT_ALLOWED": "Puoi recensire solo gli spettacoli a cui hai assistito.",
+      "HALL_NAME_IN_USE": "Esiste già una sala con questo nome.",
+      "HALL_HAS_PERFORMANCES": "La sala ha delle repliche e non può essere eliminata.",
+      "HALL_ALREADY_HAS_SEATS": "I posti di questa sala sono già stati generati.",
+      "HALL_HAS_NO_SEATS": "La sala non ha posti disponibili: generali prima di creare una replica.",
+      "SEAT_UPDATE_EMPTY": "Scegli almeno una modifica da applicare ai posti.",
+      "PERFORMANCE_ALREADY_CANCELLED": "La replica è già stata annullata.",
+      "PERFORMANCE_ALREADY_STARTED": "La replica è già iniziata.",
+      "PERFORMANCE_HALL_IMMUTABLE": "La sala di una replica non può essere cambiata.",
+      "PERFORMANCE_HAS_TICKETS": "La replica ha biglietti venduti: annullala invece di eliminarla.",
+      "SLUG_IN_USE": "Questo slug è già usato da un altro teatro."
+    }
+  },
+  "home": {
+    "title": "I teatri di TicketSale",
+    "subtitle": "Scegli un teatro, trova lo spettacolo e prenota il tuo posto in pochi clic.",
+    "search": "Cerca per nome o città",
+    "empty": "Non ci sono ancora teatri sulla piattaforma.",
+    "noResults": "Nessun teatro corrisponde alla ricerca."
+  },
+  "catalogue": {
+    "title": "Spettacoli in programma",
+    "genre": "Genere",
+    "allGenres": "Tutti i generi",
+    "dates": "Date",
+    "from": "Dal",
+    "to": "Al",
+    "clearFilters": "Azzera filtri",
+    "empty": "Al momento non ci sono spettacoli in programma.",
+    "noResults": "Nessuno spettacolo corrisponde ai filtri scelti.",
+    "resultsCount": {
+      "one": "{{ count }} spettacolo trovato",
+      "other": "{{ count }} spettacoli trovati"
+    }
+  },
+  "show": {
+    "duration": "{{ minutes }} min",
+    "performancesCount": {
+      "one": "{{ count }} data in programma",
+      "other": "{{ count }} date in programma"
+    },
+    "fromPrice": "da {{ price }}",
+    "backToCatalogue": "Tutti gli spettacoli di {{ theatre }}",
+    "backToCatalogueShort": "Torna al catalogo",
+    "notFound": "Spettacolo non trovato",
+    "performancesTitle": "Date e orari",
+    "noPerformances": "Non ci sono repliche in programma per questo spettacolo.",
+    "atTime": "ore {{ time }}",
+    "price": "Prezzo",
+    "chooseSeats": "Scegli i posti"
+  },
+  "reviews": {
+    "title": "Recensioni",
+    "empty": "Nessuna recensione per ora.",
+    "count": {
+      "one": "{{ count }} recensione",
+      "other": "{{ count }} recensioni"
+    },
+    "showMore": "Mostra altre recensioni",
+    "ratingLabel": "Valutazione {{ rating }} su 5",
+    "stars": {
+      "one": "{{ count }} stella",
+      "other": "{{ count }} stelle"
+    },
+    "ratingCaptions": {
+      "1": "Pessimo",
+      "2": "Mediocre",
+      "3": "Nella media",
+      "4": "Molto bello",
+      "5": "Imperdibile"
+    },
+    "dialogTitle": "Recensisci «{{ show }}»",
+    "ratingQuestion": "Quanto ti è piaciuto?",
+    "ratingRequired": "Scegli un voto da 1 a 5 stelle",
+    "comment": "Commento (facoltativo)",
+    "commentPlaceholder": "Racconta cosa ti è piaciuto e cosa meno",
+    "publish": "Pubblica",
+    "published": "Grazie! La tua recensione è stata pubblicata."
+  },
+  "seatMap": {
+    "label": "Mappa dei posti",
+    "legend": "Legenda",
+    "stage": "Palco",
+    "seatLabel": "Fila {{ row }}, posto {{ number }}",
+    "seatShort": "Fila {{ row }} · {{ number }}",
+    "accessible": "accessibile",
+    "accessibleSeat": "Posto accessibile",
+    "state": {
+      "free": "Libero",
+      "selected": "Selezionato",
+      "mine": "Bloccato per te",
+      "locked": "In acquisto da altri",
+      "sold": "Venduto"
+    }
+  },
+  "checkout": {
+    "backToShow": "Torna allo spettacolo",
+    "pricePerSeat": "{{ price }} a posto",
+    "hint": "Tocca i posti liberi per selezionarli (massimo {{ max }}).",
+    "hintLocked": "I posti sono bloccati per te: completa l'acquisto prima che scada il tempo.",
+    "zoomIn": "Ingrandisci la mappa",
+    "zoomOut": "Riduci la mappa",
+    "refresh": "Aggiorna la disponibilità",
+    "summary": "Riepilogo dell'acquisto",
+    "selection": "La tua selezione",
+    "yourSeats": "I tuoi posti",
+    "noSeats": "Nessun posto selezionato.",
+    "remove": "Rimuovi il posto {{ seat }}",
+    "seatsCount": "{{ count }} × {{ price }}",
+    "total": "Totale",
+    "lockSeats": "Blocca i posti e procedi",
+    "lockSeatsShort": "Procedi",
+    "loginToContinue": "Accedi per continuare",
+    "loginShort": "Accedi",
+    "clear": "Svuota la selezione",
+    "locking": "Blocco dei posti…",
+    "seatsHeldFor": "Posti bloccati per",
+    "countdownLabel": "Tempo rimasto: {{ time }}",
+    "oneMinuteLeft": "Attenzione: resta meno di un minuto per completare l'acquisto.",
+    "simulatedPayment": "Pagamento simulato: non verrà effettuato alcun addebito reale.",
+    "pay": "Paga {{ total }}",
+    "payShort": "Paga",
+    "paying": "Pagamento in corso…",
+    "changeSelection": "Modifica la selezione",
+    "maxSeats": "Puoi selezionare al massimo {{ max }} posti per acquisto.",
+    "lockConflict": "Alcuni posti sono appena stati presi da un altro utente. La mappa è stata aggiornata: scegli altri posti.",
+    "seatsTaken": "Non più disponibili e rimossi dalla selezione: {{ seats }}.",
+    "lockExpired": "Il tempo è scaduto e i posti sono stati liberati. Puoi selezionarli di nuovo, se ancora disponibili.",
+    "lockExpiredOnPay": "Il blocco dei posti è scaduto prima della conferma del pagamento. Nessun addebito è stato effettuato.",
+    "paymentUncertain": "Non è stato possibile confermare il pagamento. Riprova: la richiesta verrà ripetuta senza rischio di doppio addebito.",
+    "resumed": "Hai già dei posti bloccati per questa replica: puoi completare l'acquisto.",
+    "unavailable": {
+      "title": "Replica non disponibile",
+      "text": "Questa replica non è più acquistabile: potrebbe essere già iniziata o essere stata annullata."
+    },
+    "leave": {
+      "title": "Abbandonare l'acquisto?",
+      "message": "Uscendo dalla pagina i posti bloccati verranno liberati e potranno essere acquistati da altri.",
+      "confirm": "Esci e libera i posti",
+      "cancel": "Resta qui"
+    }
+  },
+  "ticket": {
+    "hall": "Sala",
+    "row": "Fila",
+    "seat": "Posto",
+    "price": "Prezzo",
+    "cancelled": "Biglietto annullato e rimborsato",
+    "qrLabel": "QR code del biglietto"
+  },
+  "booking": {
+    "successTitle": "Acquisto completato!",
+    "successText": "Ecco i tuoi biglietti: mostra il QR code all'ingresso. Li trovi sempre in \"I miei biglietti\".",
+    "title": "Prenotazione #{{ id }}",
+    "number": "Prenotazione",
+    "date": "Data",
+    "status": "Stato",
+    "total": "Totale",
+    "print": "Stampa i biglietti",
+    "statuses": {
+      "PENDING": "In attesa",
+      "PAID": "Pagata",
+      "CANCELLED": "Annullata"
+    }
+  },
+  "myTickets": {
+    "tabs": {
+      "upcoming": "Prossimi",
+      "past": "Passati",
+      "cancelled": "Annullati"
+    },
+    "emptyUpcoming": "Non hai biglietti per i prossimi spettacoli.",
+    "emptyPast": "Qui troverai gli spettacoli a cui hai assistito, per recensirli.",
+    "emptyCancelled": "Nessun biglietto annullato.",
+    "discover": "Scopri gli spettacoli",
+    "cancel": "Annulla e rimborsa",
+    "cancellableUntil": "Annullabile fino a {{ date }}",
+    "notCancellable": "Non più annullabile: manca meno di un giorno allo spettacolo",
+    "bookingLink": "Prenotazione #{{ id }}",
+    "reviewed": "La tua recensione:",
+    "review": "Lascia una recensione",
+    "showLink": "Vai allo spettacolo",
+    "cancelTitle": "Annullare il biglietto?",
+    "cancelMessage": "Il posto {{ seat }} per «{{ show }}» tornerà disponibile e riceverai il rimborso dell'importo pagato. L'operazione non si può annullare.",
+    "cancelConfirm": "Annulla il biglietto",
+    "keep": "Tienilo",
+    "cancelled": "Biglietto annullato: il rimborso è in corso."
+  },
+  "myBookings": {
+    "empty": "Non hai ancora effettuato acquisti.",
+    "seats": {
+      "one": "{{ count }} posto",
+      "other": "{{ count }} posti"
+    },
+    "partiallyCancelled": "{{ valid }} di {{ total }} biglietti validi",
+    "purchasedOn": "Acquistata il {{ date }}"
+  },
+  "profile": {
+    "personalData": "Dati personali",
+    "roles": {
+      "USER": "Spettatore",
+      "THEATRE_ADMIN": "Amministratore di teatro",
+      "SUPER_ADMIN": "Amministratore della piattaforma"
+    },
+    "emailHint": "L'email è usata per l'accesso e non si può modificare.",
+    "saved": "Profilo aggiornato.",
+    "changePassword": "Cambia password",
+    "currentPassword": "Password attuale",
+    "newPassword": "Nuova password",
+    "updatePassword": "Aggiorna password",
+    "passwordChanged": "Password aggiornata.",
+    "deleteAccount": "Elimina account",
+    "deleteExplanation": "I tuoi dati personali verranno rimossi e non potrai più accedere. I biglietti già acquistati restano validi per l'ingresso, ma non li potrai più consultare qui.",
+    "deleteTitle": "Eliminare l'account?",
+    "deleteMessage": "L'operazione è definitiva: non potrai più accedere con questa email.",
+    "deleteConfirm": "Elimina definitivamente",
+    "deleted": "Il tuo account è stato eliminato."
+  },
+  "admin": {
+    "actionsFor": "Azioni per {{ name }}",
+    "halls": {
+      "create": "Nuova sala",
+      "createTitle": "Nuova sala",
+      "renameTitle": "Rinomina sala",
+      "name": "Nome della sala",
+      "rename": "Rinomina",
+      "empty": "Non hai ancora creato sale. Crea la prima sala, poi genera i suoi posti.",
+      "noSeats": "I posti di questa sala non sono ancora stati generati.",
+      "layout": "Disposizione",
+      "layoutValue": "{{ rows }} file × {{ perRow }}",
+      "enabledSeats": "Posti attivi",
+      "accessibleSeats": "Accessibili",
+      "generate": "Genera i posti",
+      "editSeats": "Modifica i posti",
+      "created": "Sala «{{ name }}» creata.",
+      "renamed": "Sala rinominata in «{{ name }}».",
+      "deleted": "Sala «{{ name }}» eliminata.",
+      "deleteTitle": "Eliminare la sala?",
+      "deleteMessage": "La sala «{{ name }}» e i suoi posti verranno eliminati. Non è possibile se la sala ha delle repliche."
+    },
+    "seats": {
+      "generateTitle": "Genera i posti",
+      "generateHelp": "Scegli quante file e quanti posti per fila: le file si chiameranno A, B, C… e i posti saranno numerati da 1. Potrai poi disabilitare singoli posti (per esempio dietro un pilastro) e segnare quelli accessibili.",
+      "rows": "File",
+      "rowsHint": "Da 1 a 26 (A–Z)",
+      "seatsPerRow": "Posti per fila",
+      "generateButton": "Genera {{ total }} posti",
+      "generateConfirmTitle": "Generare i posti?",
+      "generateConfirmMessage": "Verranno creati {{ total }} posti in {{ rows }} file per «{{ hall }}». La disposizione non si potrà rigenerare, ma potrai disabilitare singoli posti.",
+      "generateConfirm": "Genera",
+      "generated": "Generati {{ total }} posti.",
+      "editHelp": "Seleziona i posti con un clic, trascinando col mouse o cliccando la lettera della fila, poi scegli un'azione. L'accessibilità si aggiorna anche nelle repliche già programmate; disabilitare o riattivare un posto vale per le repliche create da ora in poi.",
+      "summary": "{{ enabled }} posti attivi su {{ total }} · {{ accessible }} accessibili",
+      "selectAll": "Seleziona tutti",
+      "clear": "Annulla selezione",
+      "gridLabel": "Posti della sala",
+      "selectRow": "Seleziona la fila {{ row }}",
+      "selected": {
+        "one": "{{ count }} posto selezionato",
+        "other": "{{ count }} posti selezionati"
+      },
+      "actionsLabel": "Azioni sui posti selezionati",
+      "actions": {
+        "markAccessible": "Accessibile",
+        "unmarkAccessible": "Non accessibile",
+        "disable": "Disabilita",
+        "enable": "Riattiva"
+      },
+      "done": {
+        "markAccessible": "{{ count }} posti segnati come accessibili.",
+        "unmarkAccessible": "Accessibilità rimossa da {{ count }} posti.",
+        "disable": "{{ count }} posti disabilitati.",
+        "enable": "{{ count }} posti riattivati."
+      },
+      "legend": {
+        "normal": "Posto",
+        "disabled": "Disabilitato",
+        "selected": "Selezionato"
+      }
+    },
+    "shows": {
+      "create": "Nuovo spettacolo",
+      "createTitle": "Nuovo spettacolo",
+      "editTitle": "Modifica spettacolo",
+      "empty": "Non hai ancora spettacoli. Crea il primo, poi aggiungi le sue repliche.",
+      "title": "Titolo",
+      "genre": "Genere",
+      "duration": "Durata",
+      "minutes": "min",
+      "durationValue": "{{ minutes }} min",
+      "imageUrl": "URL della locandina",
+      "imageHint": "Indirizzo di un'immagine pubblica (https://…)",
+      "imageInvalid": "Inserisci un indirizzo che inizia con http:// o https://",
+      "description": "Descrizione",
+      "activeLabel": "Visibile nel catalogo",
+      "activeHint": "Uno spettacolo non visibile resta nell'elenco ma non compare agli spettatori.",
+      "upcoming": {
+        "one": "{{ count }} replica in programma",
+        "other": "{{ count }} repliche in programma"
+      },
+      "active": "Visibile",
+      "inactive": "Nascosto",
+      "addPerformance": "Aggiungi replica",
+      "viewPublic": "Vedi nel catalogo",
+      "deactivate": "Nascondi dal catalogo",
+      "reactivate": "Rendi visibile",
+      "deactivateTitle": "Nascondere lo spettacolo?",
+      "deactivateMessage": "«{{ title }}» non comparirà più nel catalogo. I biglietti già venduti restano validi e potrai renderlo di nuovo visibile.",
+      "created": "Spettacolo «{{ title }}» creato.",
+      "updated": "Spettacolo «{{ title }}» aggiornato.",
+      "deactivated": "«{{ title }}» non è più visibile nel catalogo.",
+      "reactivated": "«{{ title }}» è di nuovo visibile."
+    },
+    "performances": {
+      "create": "Nuova replica",
+      "createTitle": "Nuova replica",
+      "editTitle": "Modifica replica",
+      "period": "Periodo",
+      "periods": {
+        "upcoming": "Prossime",
+        "past": "Passate",
+        "all": "Tutte"
+      },
+      "allShows": "Tutti gli spettacoli",
+      "empty": "Nessuna replica per questi filtri.",
+      "show": "Spettacolo",
+      "hall": "Sala",
+      "date": "Data",
+      "time": "Ora",
+      "price": "Prezzo del posto",
+      "hallImmutable": "La sala di una replica esistente non si può cambiare.",
+      "pastError": "La replica deve essere in una data futura.",
+      "timeZoneHint": "Data e ora sono nel fuso orario del teatro (Italia).",
+      "sold": "{{ sold }}/{{ total }} venduti",
+      "occupancyLabel": "Riempimento {{ percent }}%",
+      "states": {
+        "scheduled": "In programma",
+        "past": "Conclusa",
+        "cancelled": "Annullata"
+      },
+      "viewSeats": "Vedi la mappa dei posti",
+      "cancel": "Annulla la replica",
+      "cancelTitle": "Annullare la replica?",
+      "cancelMessage": "La replica di «{{ title }}» verrà annullata e non sarà più acquistabile. L'operazione non si può annullare.",
+      "cancelMessageSold": {
+        "one": "La replica di «{{ title }}» verrà annullata: il biglietto venduto sarà annullato e rimborsato automaticamente. L'operazione non si può annullare.",
+        "other": "La replica di «{{ title }}» verrà annullata: i {{ sold }} biglietti venduti saranno annullati e rimborsati automaticamente. L'operazione non si può annullare."
+      },
+      "cancelConfirm": "Annulla la replica",
+      "deleteTitle": "Eliminare la replica?",
+      "deleteMessage": "La replica di «{{ title }}» verrà eliminata. Se ha già dei biglietti, va annullata invece che eliminata.",
+      "created": "Replica di «{{ title }}» creata.",
+      "updated": "Replica di «{{ title }}» aggiornata.",
+      "cancelled": "Replica di «{{ title }}» annullata e biglietti rimborsati.",
+      "deleted": "Replica di «{{ title }}» eliminata."
+    },
+    "dashboard": {
+      "refresh": "Aggiorna",
+      "kpisLabel": "Indicatori principali",
+      "revenue": "Incasso",
+      "revenueNote": "Biglietti validi venduti, rimborsi esclusi",
+      "tickets30": "Biglietti venduti",
+      "tickets30Note": "Negli ultimi 30 giorni",
+      "upcoming": "Prossime repliche",
+      "averageOccupancy": "Riempimento medio {{ percent }}%",
+      "noUpcoming": "Nessuna replica in programma",
+      "rating": "Voto medio",
+      "salesTitle": "Biglietti venduti al giorno, ultimi 30 giorni",
+      "viewAs": "Visualizza come",
+      "chartView": "Grafico",
+      "tableView": "Tabella",
+      "salesChartLabel": "Grafico a barre dei biglietti venduti al giorno negli ultimi 30 giorni, {{ total }} in totale. La stessa informazione è disponibile come tabella.",
+      "ticketsTooltip": {
+        "one": "{{ count }} biglietto",
+        "other": "{{ count }} biglietti"
+      },
+      "day": "Giorno",
+      "ticketsSold": "Biglietti",
+      "occupancyTitle": "Riempimento delle prossime repliche",
+      "allPerformances": "Tutte le repliche",
+      "ratingsTitle": "Voto medio per spettacolo",
+      "noRatings": "Nessuna recensione ricevuta finora."
+    }
+  },
+  "superadmin": {
+    "newTheatre": "Nuovo teatro",
+    "empty": "Nessun teatro sulla piattaforma.",
+    "active": "Attivo",
+    "inactive": "Disattivato",
+    "details": "Dati del teatro",
+    "fields": {
+      "name": "Nome",
+      "slug": "Indirizzo (slug)",
+      "city": "Città",
+      "description": "Descrizione",
+      "logoUrl": "URL del logo",
+      "color": "Colore principale",
+      "pickColor": "Scegli il colore",
+      "active": "Teatro attivo"
+    },
+    "slugHint": "Minuscole, cifre e trattini: è la parte finale dell'indirizzo pubblico del teatro.",
+    "slugChanged": "Attenzione: cambiando lo slug il vecchio indirizzo pubblico del teatro smetterà di funzionare.",
+    "slugInvalid": "Usa solo lettere minuscole, cifre e trattini (non all'inizio o alla fine).",
+    "colorHint": "Formato #RRGGBB",
+    "colorInvalid": "Usa il formato #RRGGBB, per esempio #8B1E3F.",
+    "activeHint": "Un teatro disattivato scompare dall'elenco pubblico; i dati e i biglietti restano.",
+    "viewPublic": "Pagina pubblica",
+    "create": "Crea teatro",
+    "created": "Teatro «{{ name }}» creato: ora puoi aggiungere i suoi amministratori.",
+    "saved": "Teatro «{{ name }}» salvato.",
+    "preview": {
+      "title": "Anteprima del tema",
+      "theatreName": "Nome del teatro",
+      "overline": "In programmazione",
+      "showTitle": "Titolo dello spettacolo",
+      "barContrast": "Contrasto del testo sulla barra: {{ ratio }}:1",
+      "primaryContrast": "Contrasto di pulsanti e link sul bianco: {{ ratio }}:1",
+      "darkened": "Colore chiaro: per pulsanti e link l'app userà automaticamente una versione più scura, leggibile sul bianco."
+    },
+    "admins": {
+      "title": "Amministratori",
+      "add": "Aggiungi",
+      "empty": "Nessun amministratore: aggiungine uno perché possa gestire sale, spettacoli e repliche.",
+      "createTitle": "Nuovo amministratore di {{ theatre }}",
+      "initialPassword": "Password iniziale",
+      "generate": "Genera un'altra password",
+      "passwordHint": "Comunicala all'amministratore: potrà cambiarla dal suo profilo.",
+      "create": "Crea amministratore",
+      "created": "Amministratore {{ name }} creato."
+    }
+  }
+}

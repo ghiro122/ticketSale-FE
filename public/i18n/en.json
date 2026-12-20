@@ -1,0 +1,549 @@
+{
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "comingSoon": "This section will be available soon."
+  },
+  "languages": {
+    "it": "Italiano",
+    "en": "English"
+  },
+  "titles": {
+    "login": "Sign in",
+    "register": "Sign up"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "language": "Language",
+    "theatres": "Theatres",
+    "myTickets": "My tickets",
+    "myBookings": "My bookings",
+    "profile": "Profile",
+    "login": "Sign in",
+    "register": "Sign up",
+    "logout": "Sign out",
+    "dashboard": "Dashboard",
+    "halls": "Halls",
+    "shows": "Shows",
+    "performances": "Performances",
+    "manageTheatres": "Manage theatres"
+  },
+  "auth": {
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "fullName": "Full name"
+    },
+    "passwordHint": "At least 8 characters",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Use your TicketSale account",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Sign up",
+      "sessionExpired": "Your session has expired: sign in again to continue."
+    },
+    "register": {
+      "title": "Create an account",
+      "subtitle": "Sign up to buy tickets",
+      "submit": "Sign up",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in"
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Invalid email address",
+    "minlength": "Enter at least {{ requiredLength }} characters",
+    "maxlength": "Enter at most {{ requiredLength }} characters",
+    "min": "The minimum value is {{ min }}",
+    "max": "The maximum value is {{ max }}",
+    "pattern": "Invalid format",
+    "mismatch": "Passwords do not match"
+  },
+  "statusPages": {
+    "backHome": "Back to home",
+    "forbidden": {
+      "title": "Access denied",
+      "text": "You don't have permission to view this page."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "The page you are looking for doesn't exist or has been moved."
+    }
+  },
+  "errors": {
+    "unknown": "An unexpected error occurred. Please try again.",
+    "status": {
+      "0": "Cannot reach the server. Check your connection and try again.",
+      "400": "The submitted data is not valid.",
+      "401": "Please sign in to continue.",
+      "403": "You don't have permission for this operation.",
+      "404": "The requested resource doesn't exist.",
+      "409": "The operation conflicts with a change that just happened. Please try again.",
+      "422": "This operation is not allowed.",
+      "500": "Server error. Please try again later."
+    },
+    "code": {
+      "VALIDATION_FAILED": "Some data is not valid: check the highlighted fields.",
+      "NOT_FOUND": "The requested resource doesn't exist.",
+      "CONFLICT": "The data was modified in the meantime. Please try again.",
+      "INVALID_CREDENTIALS": "Wrong email or password.",
+      "AUTHENTICATION_REQUIRED": "Please sign in to continue.",
+      "ACCESS_DENIED": "You don't have permission for this operation.",
+      "INTERNAL_ERROR": "Server error. Please try again later.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists.",
+      "CURRENT_PASSWORD_INCORRECT": "The current password is not correct.",
+      "SEAT_LIMIT_EXCEEDED": "You can select from 1 to 6 seats at a time.",
+      "SEATS_NOT_IN_PERFORMANCE": "Some selected seats don't belong to this performance.",
+      "SEAT_UNAVAILABLE": "Some selected seats have just been taken by another user.",
+      "LOCK_EXPIRED": "The time to complete the purchase has expired and the seats were released.",
+      "PERFORMANCE_NOT_BOOKABLE": "This performance can no longer be booked.",
+      "PAYMENT_DECLINED": "The payment was declined. You have not been charged.",
+      "TICKET_ALREADY_CANCELLED": "The ticket has already been cancelled.",
+      "CANCELLATION_TOO_LATE": "Tickets can be cancelled up to 24 hours before the show.",
+      "ALREADY_REVIEWED": "You have already reviewed this show.",
+      "REVIEW_NOT_ALLOWED": "You can only review shows you have attended.",
+      "HALL_NAME_IN_USE": "A hall with this name already exists.",
+      "HALL_HAS_PERFORMANCES": "The hall has performances and cannot be deleted.",
+      "HALL_ALREADY_HAS_SEATS": "Seats for this hall have already been generated.",
+      "HALL_HAS_NO_SEATS": "The hall has no available seats: generate them before creating a performance.",
+      "SEAT_UPDATE_EMPTY": "Choose at least one change to apply to the seats.",
+      "PERFORMANCE_ALREADY_CANCELLED": "The performance has already been cancelled.",
+      "PERFORMANCE_ALREADY_STARTED": "The performance has already started.",
+      "PERFORMANCE_HALL_IMMUTABLE": "The hall of a performance cannot be changed.",
+      "PERFORMANCE_HAS_TICKETS": "The performance has sold tickets: cancel it instead of deleting it.",
+      "SLUG_IN_USE": "This slug is already used by another theatre."
+    }
+  },
+  "home": {
+    "title": "TicketSale theatres",
+    "subtitle": "Pick a theatre, find the show and book your seat in a few clicks.",
+    "search": "Search by name or city",
+    "empty": "There are no theatres on the platform yet.",
+    "noResults": "No theatre matches your search."
+  },
+  "catalogue": {
+    "title": "Shows on stage",
+    "genre": "Genre",
+    "allGenres": "All genres",
+    "dates": "Dates",
+    "from": "From",
+    "to": "To",
+    "clearFilters": "Clear filters",
+    "empty": "There are no shows scheduled at the moment.",
+    "noResults": "No show matches the selected filters.",
+    "resultsCount": {
+      "one": "{{ count }} show found",
+      "other": "{{ count }} shows found"
+    }
+  },
+  "show": {
+    "duration": "{{ minutes }} min",
+    "performancesCount": {
+      "one": "{{ count }} scheduled date",
+      "other": "{{ count }} scheduled dates"
+    },
+    "fromPrice": "from {{ price }}",
+    "backToCatalogue": "All shows at {{ theatre }}",
+    "backToCatalogueShort": "Back to the catalogue",
+    "notFound": "Show not found",
+    "performancesTitle": "Dates and times",
+    "noPerformances": "There are no scheduled performances for this show.",
+    "atTime": "at {{ time }}",
+    "price": "Price",
+    "chooseSeats": "Choose seats"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "empty": "No reviews yet.",
+    "count": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    },
+    "showMore": "Show more reviews",
+    "ratingLabel": "Rating {{ rating }} out of 5",
+    "stars": {
+      "one": "{{ count }} star",
+      "other": "{{ count }} stars"
+    },
+    "ratingCaptions": {
+      "1": "Terrible",
+      "2": "Poor",
+      "3": "Average",
+      "4": "Very good",
+      "5": "Unmissable"
+    },
+    "dialogTitle": "Review “{{ show }}”",
+    "ratingQuestion": "How much did you enjoy it?",
+    "ratingRequired": "Choose a rating from 1 to 5 stars",
+    "comment": "Comment (optional)",
+    "commentPlaceholder": "Tell us what you liked and what you didn't",
+    "publish": "Publish",
+    "published": "Thank you! Your review has been published."
+  },
+  "seatMap": {
+    "label": "Seat map",
+    "legend": "Legend",
+    "stage": "Stage",
+    "seatLabel": "Row {{ row }}, seat {{ number }}",
+    "seatShort": "Row {{ row }} · {{ number }}",
+    "accessible": "accessible",
+    "accessibleSeat": "Accessible seat",
+    "state": {
+      "free": "Available",
+      "selected": "Selected",
+      "mine": "Held for you",
+      "locked": "Being booked by others",
+      "sold": "Sold"
+    }
+  },
+  "checkout": {
+    "backToShow": "Back to the show",
+    "pricePerSeat": "{{ price }} per seat",
+    "hint": "Tap available seats to select them (up to {{ max }}).",
+    "hintLocked": "The seats are held for you: complete the purchase before time runs out.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "refresh": "Refresh availability",
+    "summary": "Purchase summary",
+    "selection": "Your selection",
+    "yourSeats": "Your seats",
+    "noSeats": "No seats selected.",
+    "remove": "Remove seat {{ seat }}",
+    "seatsCount": "{{ count }} × {{ price }}",
+    "total": "Total",
+    "lockSeats": "Hold seats and continue",
+    "lockSeatsShort": "Continue",
+    "loginToContinue": "Sign in to continue",
+    "loginShort": "Sign in",
+    "clear": "Clear selection",
+    "locking": "Holding seats…",
+    "seatsHeldFor": "Seats held for",
+    "countdownLabel": "Time left: {{ time }}",
+    "oneMinuteLeft": "Warning: less than one minute left to complete the purchase.",
+    "simulatedPayment": "Simulated payment: you will not be charged.",
+    "pay": "Pay {{ total }}",
+    "payShort": "Pay",
+    "paying": "Processing payment…",
+    "changeSelection": "Change selection",
+    "maxSeats": "You can select up to {{ max }} seats per purchase.",
+    "lockConflict": "Some seats have just been taken by another user. The map has been updated: please choose other seats.",
+    "seatsTaken": "No longer available and removed from your selection: {{ seats }}.",
+    "lockExpired": "Time is up and the seats have been released. You can select them again if they are still available.",
+    "lockExpiredOnPay": "The seat hold expired before the payment was confirmed. You have not been charged.",
+    "paymentUncertain": "We could not confirm the payment. Please retry: the request will be repeated with no risk of a double charge.",
+    "resumed": "You already hold seats for this performance: you can complete the purchase.",
+    "unavailable": {
+      "title": "Performance not available",
+      "text": "This performance can no longer be booked: it may have started or been cancelled."
+    },
+    "leave": {
+      "title": "Leave the purchase?",
+      "message": "If you leave this page the held seats will be released and others will be able to buy them.",
+      "confirm": "Leave and release seats",
+      "cancel": "Stay"
+    }
+  },
+  "ticket": {
+    "hall": "Hall",
+    "row": "Row",
+    "seat": "Seat",
+    "price": "Price",
+    "cancelled": "Ticket cancelled and refunded",
+    "qrLabel": "Ticket QR code"
+  },
+  "booking": {
+    "successTitle": "Purchase completed!",
+    "successText": "Here are your tickets: show the QR code at the entrance. You can always find them in \"My tickets\".",
+    "title": "Booking #{{ id }}",
+    "number": "Booking",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "print": "Print tickets",
+    "statuses": {
+      "PENDING": "Pending",
+      "PAID": "Paid",
+      "CANCELLED": "Cancelled"
+    }
+  },
+  "myTickets": {
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled"
+    },
+    "emptyUpcoming": "You have no tickets for upcoming shows.",
+    "emptyPast": "Shows you have attended will appear here, so you can review them.",
+    "emptyCancelled": "No cancelled tickets.",
+    "discover": "Discover the shows",
+    "cancel": "Cancel and refund",
+    "cancellableUntil": "Can be cancelled until {{ date }}",
+    "notCancellable": "Can no longer be cancelled: the show is less than a day away",
+    "bookingLink": "Booking #{{ id }}",
+    "reviewed": "Your review:",
+    "review": "Write a review",
+    "showLink": "Go to the show",
+    "cancelTitle": "Cancel this ticket?",
+    "cancelMessage": "Seat {{ seat }} for “{{ show }}” will become available again and the amount paid will be refunded. This cannot be undone.",
+    "cancelConfirm": "Cancel ticket",
+    "keep": "Keep it",
+    "cancelled": "Ticket cancelled: the refund is on its way."
+  },
+  "myBookings": {
+    "empty": "You haven't bought anything yet.",
+    "seats": {
+      "one": "{{ count }} seat",
+      "other": "{{ count }} seats"
+    },
+    "partiallyCancelled": "{{ valid }} of {{ total }} tickets valid",
+    "purchasedOn": "Purchased on {{ date }}"
+  },
+  "profile": {
+    "personalData": "Personal details",
+    "roles": {
+      "USER": "Spectator",
+      "THEATRE_ADMIN": "Theatre administrator",
+      "SUPER_ADMIN": "Platform administrator"
+    },
+    "emailHint": "Your email is used to sign in and cannot be changed.",
+    "saved": "Profile updated.",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "updatePassword": "Update password",
+    "passwordChanged": "Password updated.",
+    "deleteAccount": "Delete account",
+    "deleteExplanation": "Your personal data will be removed and you will no longer be able to sign in. Tickets already purchased remain valid for entry, but you won't be able to view them here any more.",
+    "deleteTitle": "Delete your account?",
+    "deleteMessage": "This is permanent: you will no longer be able to sign in with this email.",
+    "deleteConfirm": "Delete permanently",
+    "deleted": "Your account has been deleted."
+  },
+  "admin": {
+    "actionsFor": "Actions for {{ name }}",
+    "halls": {
+      "create": "New hall",
+      "createTitle": "New hall",
+      "renameTitle": "Rename hall",
+      "name": "Hall name",
+      "rename": "Rename",
+      "empty": "You haven't created any halls yet. Create your first hall, then generate its seats.",
+      "noSeats": "Seats for this hall have not been generated yet.",
+      "layout": "Layout",
+      "layoutValue": "{{ rows }} rows × {{ perRow }}",
+      "enabledSeats": "Active seats",
+      "accessibleSeats": "Accessible",
+      "generate": "Generate seats",
+      "editSeats": "Edit seats",
+      "created": "Hall “{{ name }}” created.",
+      "renamed": "Hall renamed to “{{ name }}”.",
+      "deleted": "Hall “{{ name }}” deleted.",
+      "deleteTitle": "Delete this hall?",
+      "deleteMessage": "The hall “{{ name }}” and its seats will be deleted. This is not possible if the hall has performances."
+    },
+    "seats": {
+      "generateTitle": "Generate seats",
+      "generateHelp": "Choose how many rows and seats per row: rows will be named A, B, C… and seats numbered from 1. You can then disable single seats (for example behind a pillar) and mark the accessible ones.",
+      "rows": "Rows",
+      "rowsHint": "From 1 to 26 (A–Z)",
+      "seatsPerRow": "Seats per row",
+      "generateButton": "Generate {{ total }} seats",
+      "generateConfirmTitle": "Generate the seats?",
+      "generateConfirmMessage": "{{ total }} seats in {{ rows }} rows will be created for “{{ hall }}”. The layout cannot be regenerated, but you can disable single seats.",
+      "generateConfirm": "Generate",
+      "generated": "{{ total }} seats generated.",
+      "editHelp": "Select seats with a click, by dragging with the mouse or by clicking a row letter, then choose an action. Accessibility also updates in performances already scheduled; disabling or re-enabling a seat applies to performances created from now on.",
+      "summary": "{{ enabled }} of {{ total }} seats active · {{ accessible }} accessible",
+      "selectAll": "Select all",
+      "clear": "Clear selection",
+      "gridLabel": "Hall seats",
+      "selectRow": "Select row {{ row }}",
+      "selected": {
+        "one": "{{ count }} seat selected",
+        "other": "{{ count }} seats selected"
+      },
+      "actionsLabel": "Actions on the selected seats",
+      "actions": {
+        "markAccessible": "Accessible",
+        "unmarkAccessible": "Not accessible",
+        "disable": "Disable",
+        "enable": "Re-enable"
+      },
+      "done": {
+        "markAccessible": "{{ count }} seats marked as accessible.",
+        "unmarkAccessible": "Accessibility removed from {{ count }} seats.",
+        "disable": "{{ count }} seats disabled.",
+        "enable": "{{ count }} seats re-enabled."
+      },
+      "legend": {
+        "normal": "Seat",
+        "disabled": "Disabled",
+        "selected": "Selected"
+      }
+    },
+    "shows": {
+      "create": "New show",
+      "createTitle": "New show",
+      "editTitle": "Edit show",
+      "empty": "You don't have any shows yet. Create the first one, then add its performances.",
+      "title": "Title",
+      "genre": "Genre",
+      "duration": "Duration",
+      "minutes": "min",
+      "durationValue": "{{ minutes }} min",
+      "imageUrl": "Poster URL",
+      "imageHint": "Address of a public image (https://…)",
+      "imageInvalid": "Enter an address starting with http:// or https://",
+      "description": "Description",
+      "activeLabel": "Visible in the catalogue",
+      "activeHint": "A hidden show stays in this list but is not shown to spectators.",
+      "upcoming": {
+        "one": "{{ count }} upcoming performance",
+        "other": "{{ count }} upcoming performances"
+      },
+      "active": "Visible",
+      "inactive": "Hidden",
+      "addPerformance": "Add performance",
+      "viewPublic": "View in catalogue",
+      "deactivate": "Hide from catalogue",
+      "reactivate": "Make visible",
+      "deactivateTitle": "Hide this show?",
+      "deactivateMessage": "“{{ title }}” will no longer appear in the catalogue. Tickets already sold remain valid and you can make it visible again.",
+      "created": "Show “{{ title }}” created.",
+      "updated": "Show “{{ title }}” updated.",
+      "deactivated": "“{{ title }}” is no longer visible in the catalogue.",
+      "reactivated": "“{{ title }}” is visible again."
+    },
+    "performances": {
+      "create": "New performance",
+      "createTitle": "New performance",
+      "editTitle": "Edit performance",
+      "period": "Period",
+      "periods": {
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "all": "All"
+      },
+      "allShows": "All shows",
+      "empty": "No performances match these filters.",
+      "show": "Show",
+      "hall": "Hall",
+      "date": "Date",
+      "time": "Time",
+      "price": "Seat price",
+      "hallImmutable": "The hall of an existing performance cannot be changed.",
+      "pastError": "The performance must be in the future.",
+      "timeZoneHint": "Date and time are in the theatre's time zone (Italy).",
+      "sold": "{{ sold }}/{{ total }} sold",
+      "occupancyLabel": "{{ percent }}% full",
+      "states": {
+        "scheduled": "Scheduled",
+        "past": "Finished",
+        "cancelled": "Cancelled"
+      },
+      "viewSeats": "View seat map",
+      "cancel": "Cancel performance",
+      "cancelTitle": "Cancel this performance?",
+      "cancelMessage": "The performance of “{{ title }}” will be cancelled and can no longer be booked. This cannot be undone.",
+      "cancelMessageSold": {
+        "one": "The performance of “{{ title }}” will be cancelled: the ticket sold will be cancelled and refunded automatically. This cannot be undone.",
+        "other": "The performance of “{{ title }}” will be cancelled: the {{ sold }} tickets sold will be cancelled and refunded automatically. This cannot be undone."
+      },
+      "cancelConfirm": "Cancel performance",
+      "deleteTitle": "Delete this performance?",
+      "deleteMessage": "The performance of “{{ title }}” will be deleted. If it already has tickets, cancel it instead.",
+      "created": "Performance of “{{ title }}” created.",
+      "updated": "Performance of “{{ title }}” updated.",
+      "cancelled": "Performance of “{{ title }}” cancelled and tickets refunded.",
+      "deleted": "Performance of “{{ title }}” deleted."
+    },
+    "dashboard": {
+      "refresh": "Refresh",
+      "kpisLabel": "Key figures",
+      "revenue": "Revenue",
+      "revenueNote": "Valid tickets sold, refunds excluded",
+      "tickets30": "Tickets sold",
+      "tickets30Note": "In the last 30 days",
+      "upcoming": "Upcoming performances",
+      "averageOccupancy": "Average {{ percent }}% full",
+      "noUpcoming": "No upcoming performances",
+      "rating": "Average rating",
+      "salesTitle": "Tickets sold per day, last 30 days",
+      "viewAs": "View as",
+      "chartView": "Chart",
+      "tableView": "Table",
+      "salesChartLabel": "Bar chart of tickets sold per day in the last 30 days, {{ total }} in total. The same data is available as a table.",
+      "ticketsTooltip": {
+        "one": "{{ count }} ticket",
+        "other": "{{ count }} tickets"
+      },
+      "day": "Day",
+      "ticketsSold": "Tickets",
+      "occupancyTitle": "Upcoming performances: seats filled",
+      "allPerformances": "All performances",
+      "ratingsTitle": "Average rating per show",
+      "noRatings": "No reviews received yet."
+    }
+  },
+  "superadmin": {
+    "newTheatre": "New theatre",
+    "empty": "No theatres on the platform.",
+    "active": "Active",
+    "inactive": "Deactivated",
+    "details": "Theatre details",
+    "fields": {
+      "name": "Name",
+      "slug": "Address (slug)",
+      "city": "City",
+      "description": "Description",
+      "logoUrl": "Logo URL",
+      "color": "Main colour",
+      "pickColor": "Pick the colour",
+      "active": "Theatre active"
+    },
+    "slugHint": "Lowercase letters, digits and hyphens: the last part of the theatre's public address.",
+    "slugChanged": "Warning: changing the slug will break the theatre's old public address.",
+    "slugInvalid": "Use only lowercase letters, digits and hyphens (not at the start or end).",
+    "colorHint": "Format #RRGGBB",
+    "colorInvalid": "Use the #RRGGBB format, for example #8B1E3F.",
+    "activeHint": "A deactivated theatre disappears from the public list; its data and tickets are kept.",
+    "viewPublic": "Public page",
+    "create": "Create theatre",
+    "created": "Theatre “{{ name }}” created: you can now add its administrators.",
+    "saved": "Theatre “{{ name }}” saved.",
+    "preview": {
+      "title": "Theme preview",
+      "theatreName": "Theatre name",
+      "overline": "Now showing",
+      "showTitle": "Show title",
+      "barContrast": "Text contrast on the bar: {{ ratio }}:1",
+      "primaryContrast": "Buttons and links contrast on white: {{ ratio }}:1",
+      "darkened": "Light colour: for buttons and links the app will automatically use a darker version, readable on white."
+    },
+    "admins": {
+      "title": "Administrators",
+      "add": "Add",
+      "empty": "No administrators: add one so they can manage halls, shows and performances.",
+      "createTitle": "New administrator for {{ theatre }}",
+      "initialPassword": "Initial password",
+      "generate": "Generate another password",
+      "passwordHint": "Share it with the administrator: they can change it from their profile.",
+      "create": "Create administrator",
+      "created": "Administrator {{ name }} created."
+    }
+  }
+}
